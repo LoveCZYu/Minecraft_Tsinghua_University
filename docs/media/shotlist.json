@@ -1,0 +1,218 @@
+[
+  {
+    "start": "00:00:00.000",
+    "end": "00:00:05.000",
+    "shot": "gate",
+    "name": "二校门",
+    "en": "The Old Gate",
+    "source": "Minecraft",
+    "frames": 120
+  },
+  {
+    "start": "00:00:05.000",
+    "end": "00:00:07.500",
+    "shot": "lawn",
+    "name": "大草坪",
+    "en": "The Great Lawn",
+    "source": "Voxel renderer",
+    "frames": 60
+  },
+  {
+    "start": "00:00:07.500",
+    "end": "00:00:12.500",
+    "shot": "dome",
+    "name": "大礼堂",
+    "en": "The Auditorium",
+    "source": "Minecraft",
+    "frames": 120
+  },
+  {
+    "start": "00:00:12.500",
+    "end": "00:00:15.000",
+    "shot": "hall",
+    "name": "礼堂之内",
+    "en": "Inside the Auditorium",
+    "source": "Minecraft",
+    "frames": 60
+  },
+  {
+    "start": "00:00:15.000",
+    "end": "00:00:18.750",
+    "shot": "school",
+    "name": "清华学堂",
+    "en": "Tsinghua Xuetang",
+    "source": "Minecraft",
+    "frames": 90
+  },
+  {
+    "start": "00:00:18.750",
+    "end": "00:00:22.500",
+    "shot": "water",
+    "name": "水木清华",
+    "en": "Shuimu Qinghua",
+    "source": "Minecraft",
+    "frames": 90
+  },
+  {
+    "start": "00:00:22.500",
+    "end": "00:00:26.250",
+    "shot": "libraries",
+    "name": "图书馆",
+    "en": "The Libraries",
+    "source": "Voxel renderer",
+    "frames": 90
+  },
+  {
+    "start": "00:00:26.250",
+    "end": "00:00:28.750",
+    "shot": "west",
+    "name": "逸夫馆",
+    "en": "The West Library",
+    "source": "Minecraft",
+    "frames": 60
+  },
+  {
+    "start": "00:00:28.750",
+    "end": "00:00:31.250",
+    "shot": "north",
+    "name": "李文正馆",
+    "en": "Mochtar Riady Library",
+    "source": "Minecraft",
+    "frames": 60
+  },
+  {
+    "start": "00:00:31.250",
+    "end": "00:00:33.750",
+    "shot": "reading",
+    "name": "老馆阅览室",
+    "en": "The Old Library",
+    "source": "Voxel renderer",
+    "frames": 60
+  },
+  {
+    "start": "00:00:33.750",
+    "end": "00:00:37.500",
+    "shot": "academy",
+    "name": "求真书院",
+    "en": "Qiuzhen College",
+    "source": "Minecraft",
+    "frames": 90
+  },
+  {
+    "start": "00:00:37.500",
+    "end": "00:00:41.250",
+    "shot": "shuimo",
+    "name": "水磨园区",
+    "en": "Shuimo Campus",
+    "source": "Voxel renderer",
+    "frames": 90
+  },
+  {
+    "start": "00:00:41.250",
+    "end": "00:00:43.750",
+    "shot": "seminar",
+    "name": "厚德斋",
+    "en": "Houde Hall",
+    "source": "Minecraft",
+    "frames": 60
+  },
+  {
+    "start": "00:00:43.750",
+    "end": "00:00:46.250",
+    "shot": "lecture",
+    "name": "求真讲堂",
+    "en": "Qiuzhen Lecture Hall",
+    "source": "Minecraft",
+    "frames": 60
+  },
+  {
+    "start": "00:00:46.250",
+    "end": "00:00:48.750",
+    "shot": "dining",
+    "name": "澜园",
+    "en": "Lanyuan Dining Hall",
+    "source": "Minecraft",
+    "frames": 60
+  },
+  {
+    "start": "00:00:48.750",
+    "end": "00:00:51.250",
+    "shot": "apartments",
+    "name": "紫荆公寓",
+    "en": "Zijing Student Residences",
+    "source": "Voxel renderer",
+    "frames": 60
+  },
+  {
+    "start": "00:00:51.250",
+    "end": "00:00:53.750",
+    "shot": "track",
+    "name": "东大操场",
+    "en": "East Sports Grounds",
+    "source": "Voxel renderer",
+    "frames": 60
+  },
+  {
+    "start": "00:00:53.750",
+    "end": "00:00:57.500",
+    "shot": "skating",
+    "name": "北体育馆",
+    "en": "The Ice Rink",
+    "source": "Minecraft",
+    "frames": 90
+  },
+  {
+    "start": "00:00:57.500",
+    "end": "00:01:00.000",
+    "shot": "pool",
+    "name": "陈明游泳馆",
+    "en": "Chen Ming Aquatics Center",
+    "source": "Minecraft",
+    "frames": 60
+  },
+  {
+    "start": "00:01:00.000",
+    "end": "00:01:03.750",
+    "shot": "east",
+    "name": "东区",
+    "en": "East Campus",
+    "source": "Voxel renderer",
+    "frames": 90
+  },
+  {
+    "start": "00:01:03.750",
+    "end": "00:01:07.500",
+    "shot": "main",
+    "name": "主楼",
+    "en": "Main Building",
+    "source": "Minecraft",
+    "frames": 90
+  },
+  {
+    "start": "00:01:07.500",
+    "end": "00:01:11.250",
+    "shot": "wide",
+    "name": "清华园",
+    "en": "Tsinghua University",
+    "source": "Voxel renderer",
+    "frames": 90
+  },
+  {
+    "start": "00:01:11.250",
+    "end": "00:01:15.000",
+    "shot": "sunset",
+    "name": "荷塘晚照",
+    "en": "Dusk at the Lotus Pond",
+    "source": "Minecraft",
+    "frames": 90
+  },
+  {
+    "start": "00:01:15.000",
+    "end": "00:01:20.000",
+    "shot": "end",
+    "name": "自强不息　厚德载物",
+    "en": "Self-discipline and social commitment",
+    "source": "Voxel renderer",
+    "frames": 120
+  }
+]

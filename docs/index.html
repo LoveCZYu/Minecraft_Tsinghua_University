@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从二校门出发，在 Minecraft 中游览清华大学。下载校园存档，浏览 164 个全景和逐栋对照。 Explore Tsinghua University in Minecraft.">
+<meta name="theme-color" content="#faf8f3">
+<meta property="og:title" content="清华园 · Tsinghua University in Minecraft">
+<meta property="og:description" content="Watch the film, open the campus atlas and download the playable Java world.">
+<meta property="og:image" content="https://loveczyu.github.io/Minecraft_Tsinghua_University/media/poster.jpg">
+<title>清华园 · Tsinghua University in Minecraft</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/GardenTitle.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="filmIcon" viewBox="0 0 26 26"><path d="M8 5.5 21 13 8 20.5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M7.5 8h13v13h-13zM3 17V3h13"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4.5-2.6-6-3m12 6v-3.8a3 3 0 0 0-.75-2.2c2.5-.28 5.1-1.23 5.1-5.5a4.3 4.3 0 0 0-1.17-3.05c.12-.3.53-1.43-.11-3.04 0 0-.98-.31-3.18 1.15a11 11 0 0 0-5.78 0C6.91 3.1 5.93 3.4 5.93 3.4a4.1 4.1 0 0 0-.11 3.05A4.3 4.3 0 0 0 4.65 9.5c0 4.26 2.6 5.23 5.1 5.5A3.2 3.2 0 0 0 9 17.5"/></symbol>
+</defs></svg>
+<a href="#atlas" class="skip" data-en="Skip to the map">跳到地图</a>
+<header id="top"><div class="navwrap">
+<a href="#top" class="brand" aria-label="清华园 / Tsinghua Garden"><img src="favicon.svg" width="48" height="36" alt=""><b>清华园</b></a>
+<nav aria-label="Main"><button data-film data-en="Film">宣传片</button><a href="#atlas" data-en="Campus tour">校园漫游</a><a href="#inside" data-en="Interiors">走进楼内</a><a href="#survey" data-en="Alignment">逐栋对照</a><a href="#get" data-en="Download">下载</a></nav>
+<div class="headtools"><button id="lang" aria-label="Switch to English">EN</button><a class="repo" href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University" target="_blank" rel="noopener"><svg><use href="#git"/></svg><span>GitHub</span><svg class="small"><use href="#external"/></svg></a><button id="navButton" aria-label="Open menu" aria-expanded="false">☰</button></div>
+</div></header>
+<main>
+<section class="hero" aria-label="Campus film">
+<div class="stage"><video id="loop" poster="media/gate.webp" muted playsinline preload="metadata" aria-hidden="true"></video><div class="shade"></div></div>
+<div class="heroContent">
+<div class="line1"><i></i><span data-en="HAIDIAN  /  BEIJING">北京　海淀</span></div>
+<h1><span>清华园</span><em>Tsinghua University in Minecraft</em></h1>
+<div class="heroButtons">
+<button class="btn watch" data-film><svg><use href="#filmIcon"/></svg><span data-en="Watch the film">观看宣传片</span><small>01:20</small></button>
+<a class="btn ghost" href="#get"><svg><use href="#dl"/></svg><span data-en="Get the world">下载存档</span></a>
+</div>
+</div>
+<div id="controls"><button id="pause" aria-label="Pause preview" aria-pressed="false">Ⅱ</button><div class="scrub" aria-label="Featured shots"></div><span id="heroLocation">二校门</span></div>
+</section>
+<div class="overview wrap"><p data-en="Walk north from the Old Gate to the Auditorium, find a seat in the library or take a lift down to the ice rink. This independent project brings Tsinghua’s Beijing campus into a playable Java world.">从二校门沿草坪向北，走到大礼堂。去图书馆找一个靠窗的座位，或者坐电梯下到北体冰场。这座清华园，可以在游戏里走一遍。</p>
+<div class="factstrip"><div><b>1 <span data-en="m">米</span></b><small data-en="per block, horizontally">每格横向尺度</small></div><div><b>164</b><small data-en="360° views">可环视全景</small></div><div><b>796</b><small data-en="footprints reviewed">建筑与构筑物轮廓</small></div></div></div>
+
+<section id="atlas" class="wrap feature">
+<div class="heading"><div><span class="kicker">01　/　CAMPUS ATLAS</span><h2 data-en="Find your way around">校园漫游</h2></div><a class="textlink" href="tour/campus.html#map"><span data-en="Open the full map">打开全园地图</span><svg><use href="#arrow"/></svg></a></div>
+<div class="tripgrid">
+<figure class="locator"><div id="mapboard"><img src="tour/previews/campus.webp" loading="lazy" width="2176" height="2560" alt="Tsinghua campus, reconstructed top-down view"><div id="pins"></div></div><figcaption><span data-en="Select a marker to visit a landmark.">点选地图上的数字切换地点</span><a href="tour/清华园全图.png" target="_blank" data-en="Full-size PNG ↗">大图 ↗</a></figcaption></figure>
+<div class="spot"><div id="places" aria-label="Places"></div>
+<a id="spotLink" href="tour/campus.html#v140"><img id="spotImage" src="media/gate.webp" width="1440" height="810" loading="lazy" alt=""><span class="panoBadge">360°　↗</span></a>
+<div class="heading rowtitle"><div><h3 id="spotTitle">二校门</h3><span class="spotmeta" id="spotEn">The Old Gate</span></div><span class="seq" id="spotCount">01 / 10</span></div>
+<p id="spotDesc"></p>
+<div class="actions"><a id="spotEnter" href="tour/campus.html#v140" class="btn solid"><span data-en="Open panorama">进入全景</span><svg><use href="#arrow"/></svg></a><button class="btn pale" id="spotCopy"><svg><use href="#copy"/></svg><span data-en="Copy travel command">复制传送命令</span></button></div></div>
+</div><p class="micro" data-en="Map drawn from the world save. Most guide labels, floor plans and audit records are in Chinese.">地图由游戏存档绘制。全景采用独立渲染，可在浏览器里拖动环视。</p>
+</section>
+
+<section id="inside" class="dark"><div class="wrap feature">
+<div class="heading"><div><span class="kicker">02　/　INSIDE TSINGHUA</span><h2 data-en="Beyond the front door">走进楼内</h2></div><a class="textlink" href="tour/routes.html"><span data-en="Explore floor plans">查看楼层与路线</span><svg><use href="#arrow"/></svg></a></div>
+<div class="insideGrid"><figure class="detailPhoto"><img id="detailPhoto" src="media/mc-west.webp" width="1360" height="765" loading="lazy" alt=""><figcaption id="detailLabel">逸夫馆　/　Yifu Library</figcaption></figure>
+<div class="chapters" id="chapters"></div></div>
+<div class="detailfoot"><span data-en="Footage from Minecraft Java Edition with Complementary Unbound.">实机画面　·　Java 版与 Complementary Unbound 光影</span><a href="media/shotlist.json" target="_blank" data-en="Film shot list ↗">镜头来源 ↗</a></div></div></section>
+
+<section id="survey" class="wrap feature">
+<div class="heading"><div><span class="kicker">03　/　GEOMETRY &amp; SOURCES</span><h2 data-en="How close is the model?">每格一米，哪里还有偏差？</h2></div><a class="textlink" href="tour/catalog.html#b230"><span data-en="All 796 records">查看全部 796 条记录</span><svg><use href="#arrow"/></svg></a></div>
+<div class="compare">
+<div class="study">
+<p data-en="The horizontal scale is one block per metre. To check the exported world, we read back its blocks and compared the footprint of each structure with the map used for construction. Drag the divider to compare the two.">模型用二校门作原点，横向一格代表一米。导出后重新读取方块，把屋顶和结构的投影与建模底图逐栋叠合。拖动分界线，可以看出屋檐、连廊和台阶带来的差异。</p>
+<div id="which"></div><div class="measure"><span><b id="iou">92.3%</b><small data-en="Footprint overlap">投影交并比</small></span><span><b id="shift">0.82 m</b><small data-en="Centroid offset">投影中心间距</small></span></div>
+<p class="annotation" data-en="This compares the world with its input map. Real-world accuracy is limited by the source data. Roof heights, interiors, lettering and most door locations are approximate. Some construction sites have changed.">比较对象是建模底图。真实楼高、室内分隔、题字和多数入口的位置含有推估，施工区也可能已经变化。项目没有实地测绘精度。</p>
+</div>
+<figure class="geometry"><div id="overlay">
+<svg id="plan" preserveAspectRatio="xMidYMid meet" aria-label="Building footprint comparison" role="img"><defs><clipPath id="clip"><rect id="clipping" x="0" y="0"/></clipPath></defs><path id="ref" fill="#c79f86" fill-rule="evenodd" stroke="#764635" stroke-width="1.3" vector-effect="non-scaling-stroke"/><g clip-path="url(#clip)"><rect id="wipe" x="0" y="0" fill="#f3f0e9"/><path id="vox" fill="#78aa9a" fill-rule="evenodd" stroke="#236254" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#ref" fill="none" opacity=".21"/></g></svg>
+<div id="divider"><span>↔</span></div><input id="range" type="range" value="54" min="0" max="100" aria-label="Compare building footprints"></div>
+<figcaption><span data-en="World projection">存档投影</span><a href="tour/catalog.html#b230" id="seeRecord">逸夫馆 ↗</a><span data-en="OSM outline">地图轮廓</span></figcaption></figure>
+</div>
+<div class="verification"><p data-en="The catalogue records 1,473 entrance points, including multiple samples for wide doorways. Of these, 1,412 have estimated positions. Only 13 of the 132 lift locations follow a plan or directions, three more are in buildings with documented lifts, and the other 116 serve gameplay.">全图登记 1,473 个入口点，同一组宽门可能有多个点。1,412 个点的具体位置含推定。游戏中的 132 处电梯里，13 处有图示或文字指路，另有 3 处只能确认楼内有电梯，116 处为方便游览而增设。</p><a href="tour/资料来源.txt" class="textlink" target="_blank" data-en="Read source notes ↗">阅读资料说明 ↗</a></div>
+</section>
+<section id="get"><div class="wrap feature">
+<div class="heading"><div><span class="kicker">04　/　DOWNLOADS</span><h2 data-en="Start at the Old Gate">从二校门出发</h2></div><a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest" class="textlink" target="_blank" rel="noopener"><span data-en="GitHub Releases">GitHub 发行页</span><svg><use href="#external"/></svg></a></div>
+<div class="downloads"><div class="how"><h3>Java Edition 1.21.1</h3><ol><li data-en="Extract the world and put its Tsinghua folder in your instance’s saves folder. Leave resources.zip intact.">解压存档，把里面的 Tsinghua 文件夹放进游戏实例的 saves 目录。保留文件夹内的 resources.zip。</li><li data-en="Open Singleplayer and select 清华园 · Tsinghua University. Right-click the guidebook to travel.">进入单人游戏，选择「清华园 · Tsinghua University」。右键打开导览书即可选择地点。</li><li data-en="For moving lifts, add the optional mod and Fabric API. Vanilla players can select floors in chat.">想坐电梯，可选装升降模组与 Fabric API。原版玩家可以按 T 点选楼层传送。</li></ol><a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/blob/main/PLAY.md" class="textlink" target="_blank" data-en="Setup and commands ↗">安装说明和常用命令 ↗</a></div>
+<div id="files">
+<a data-file="Tsinghua-University-Java-1.21.1.zip"><div><b data-en="Playable world">清华园游戏存档</b><small>JAVA 1.21.1　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
+<a data-file="Tsinghua-Lifts-1.0.0-fabric-1.21.1.jar"><div><b data-en="Optional lift mod">清华园电梯模组</b><small>FABRIC　/　JAR</small></div><svg><use href="#dl"/></svg></a>
+<a data-file="Tsinghua-Offline-Guide.zip"><div><b data-en="Full offline guide">离线全景与逐栋资料</b><small>164 PANORAMAS　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
+<a data-file="Tsinghua-University-Film-1080p.mp4"><div><b data-en="Campus film">清华园宣传片</b><small>1080P　/　MP4　/　01:20</small></div><svg><use href="#dl"/></svg></a>
+</div></div></div></section>
+</main>
+<footer class="wrap"><div><b>清华园</b><span>LoveCZYu　·　2026</span></div><div><p data-en="Independent, non-commercial campus recreation. Unaffiliated with Tsinghua University, Mojang or Microsoft.">个人非商业校园复原项目，未经清华大学、Mojang 或 Microsoft 官方认可或赞助。</p><p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>　/　<a href="https://github.com/zhu-xlab/GlobalBuildingAtlas">GlobalBuildingAtlas</a> · CC BY-NC 4.0　/　Meta &amp; WRI · CC BY 4.0</p><a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/blob/main/CREDITS.md" data-en="Attribution & related work ↗">署名与相关工作 ↗</a></div></footer>
+<dialog id="cinema"><div class="filmhead"><b>清华园　·　Tsinghua University in Minecraft</b><button id="closeFilm" aria-label="Close film">×</button></div><video id="movie" controls playsinline preload="none" poster="media/poster.jpg"><source src="media/film.mp4" type="video/mp4"><track src="media/en.vtt" srclang="en" kind="captions" label="English"><track src="media/tour.vtt" srclang="zh" kind="captions" label="中英双语"></video><div class="footfilm"><span data-en="In-game photography and independent renders from the world save.">游戏实拍与存档独立渲染</span><a href="media/film.mp4" data-en="Open video ↗">单独打开视频 ↗</a></div></dialog>
+<div id="snack" role="status" hidden></div>
+<script src="assets/shapes.js"></script><script src="main.js"></script></body></html>
