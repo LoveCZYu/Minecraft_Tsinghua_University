@@ -20,3 +20,4 @@ Thumbs.db
 *.dll
 *.jar
 .env
+!/docs/download/Tsinghua-Lifts-*.jar

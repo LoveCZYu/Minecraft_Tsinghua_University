@@ -1,6 +1,6 @@
 # 清华园 · Tsinghua University in Minecraft
 
-[项目主页](https://loveczyu.github.io/Minecraft_Tsinghua_University/)　·　[观看宣传片](https://loveczyu.github.io/Minecraft_Tsinghua_University/#film)　·　[下载存档](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-University-Java-1.21.1.zip)　·　[English](#english)
+[项目主页](https://loveczyu.github.io/Minecraft_Tsinghua_University/)　·　[观看宣传片](https://loveczyu.github.io/Minecraft_Tsinghua_University/#film)　·　[下载存档](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Java-1.21.1.zip)　·　[English](#english)
 
 [![从二校门出发，播放 80 秒校园短片 · Watch the 80-second campus film](docs/media/poster.jpg)](https://loveczyu.github.io/Minecraft_Tsinghua_University/#film)
 
@@ -12,8 +12,8 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [游戏存档 ZIP](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-University-Java-1.21.1.zip) | 解压出 `Tsinghua` 文件夹，放进所用实例的 `saves` |
-| [清华园电梯 JAR](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Lifts-1.0.0-fabric-1.21.1.jar) | 选装。Java 21、Fabric 1.21.1 和 [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1)，放入 `mods` |
+| [游戏存档 ZIP](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Java-1.21.1.zip) | 解压出 `Tsinghua` 文件夹，放进所用实例的 `saves` |
+| [清华园电梯 JAR](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-Lifts-1.0.0-fabric-1.21.1.jar) | 选装。Java 21、Fabric 1.21.1 和 [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1)，放入 `mods` |
 | [离线导览 ZIP](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Offline-Guide.zip) | 完整解压，打开 `Tsinghua-Guide/index.html`。含全景、楼层图、逐栋记录和视频 |
 | [宣传片 MP4](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-University-Film-1080p.mp4) | 1080p，80 秒，24 个镜头，含中英地名与原创配乐 |
 
@@ -56,7 +56,7 @@
 
 ## English
 
-[Project page](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en) · [Watch the film](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en#film) · [Java world](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-University-Java-1.21.1.zip) · [Offline tour](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Offline-Guide.zip) · [Lift mod](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Lifts-1.0.0-fabric-1.21.1.jar)
+[Project page](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en) · [Watch the film](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en#film) · [Java world](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Java-1.21.1.zip) · [Offline tour](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Offline-Guide.zip) · [Lift mod](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-Lifts-1.0.0-fabric-1.21.1.jar)
 
 Walk from the Old Gate to the Auditorium, take the passage from Yifu Library to the North Library or descend to the ice rink. The Shuimo campus includes 11 above-ground buildings, a G level and an LG teaching wing. A directory links 132 room numbers to their doors.
 
