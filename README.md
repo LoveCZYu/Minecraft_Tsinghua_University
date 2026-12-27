@@ -38,7 +38,7 @@
 <img src="docs/media/mc-ice.webp" alt="北体冰场 · Ice rink" width="49%">
 </p>
 
-选装模组后，进入轿厢在面板上选层。原版可以踩金色方块，在聊天栏点击楼层文字传送。电梯模组已在本地单人游戏中试乘逸夫馆、至正楼、高斯区、澜园和北体育馆的五段路线。
+选装模组后，进入轿厢在面板上选层。原版可以踩金色方块，在聊天栏点击楼层文字传送。已在本地单人游戏中完成 [132 处电梯实机试乘](docs/tour/audit/基础版电梯实乘.csv)。每处从首层乘至一个目标层，记录选层、途中和下客位置。
 
 ## 范围和误差
 
@@ -62,7 +62,7 @@ Walk from the Old Gate to the Auditorium, take the passage from Yifu Library to 
 
 **Play in Java Edition 1.21.1.** Extract the `Tsinghua` folder into your instance’s `saves` directory. Keep `resources.zip` intact. Open the world in Singleplayer and right-click the guidebook. Press T and run `/function qinghua:guide` for a replacement book, `/function qinghua:rooms` for the room directory or `/function qinghua:lifts` for the lift directory.
 
-**Optional moving lifts.** With Java 21, Fabric Loader for 1.21.1 and [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1), place the lift JAR in your instance’s `mods` folder. Step onto the gold pad, pick a floor and wait for the doors to open. In vanilla, select a floor in chat for instant travel. Five routes were ridden in the Java client. The remaining stops were checked against exported block data.
+**Optional moving lifts.** With Java 21, Fabric Loader for 1.21.1 and [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1), place the lift JAR in your instance’s `mods` folder. Step onto the gold pad, pick a floor and wait for the doors to open. In vanilla, select a floor in chat for instant travel. [Each of the 132 lifts was ridden](docs/tour/audit/基础版电梯实乘.csv) from the ground floor to one selected destination. All 830 landing positions were checked against saved block data.
 
 **Explore without the game.** The [browser atlas](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/campus.html#v140) offers 164 panoramas. The [floor guide](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html) covers 177 destinations across four areas. Site navigation is bilingual, while most detailed labels and the in-game books use Chinese. The [80-second film](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-University-Film-1080p.mp4) combines in-game footage and independent world renders.
 
