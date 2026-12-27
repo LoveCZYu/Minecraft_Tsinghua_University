@@ -43,8 +43,8 @@ def package_world(OUT, folder, world_file):
         raise SystemExit("Package a clean export, never a played save.")
     target = ROOT / "releases" / world_file
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as z:
-        for folder in ("data", "datapacks/Qinghua", "entities", "region"):
-            for f in sorted((OUT / folder).rglob("*")):
+        for subdir in ("data", "datapacks/Qinghua", "entities", "region"):
+            for f in sorted((OUT / subdir).rglob("*")):
                 if f.is_file() and f.suffix in {".dat", ".mcfunction", ".json", ".mcmeta", ".mca"}:
                     z.write(f, folder + "/" + f.relative_to(OUT).as_posix())
         for f in ("level.dat", "resources.zip", "icon.png"):
