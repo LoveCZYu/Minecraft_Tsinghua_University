@@ -6,7 +6,7 @@
 <main><aside id="aside"><div class="tools"><div class="equal"><b>建筑目录</b><button class="back" id="reset">清除筛选</button><button class="smallmenu" id="close">关闭</button></div><input id="q" type="search" placeholder="楼名、商户或编号，如 230" aria-label="搜索建筑"><div class="filters" id="fast"></div><div class="equal"><select id="zone" aria-label="范围"><option value="">全部片区</option><option>主校界内</option><option>水磨园区</option><option>周边衔接</option></select><select id="order" aria-label="核对范围"><option value="">全部记录</option><option value="diff">轮廓超出需复查</option><option value="lift">已设电梯</option><option value="caption">有题字记录</option><option value="detail">重点复原</option><option value="album">有图文或地图参照的入口</option><option value="based">含推定入口</option><option value="open">未单列门点</option><option value="unk">暂未标名</option><option value="stairs">已核对多层通行</option></select></div><span id="count" class="muted"></span></div>
 <div class="list" id="list"></div><footer class="bfoot muted">编号为本作索引，配图由存档重绘。<br>© OpenStreetMap 贡献者 · ODbL 1.0</footer></aside>
 <section class="pane" id="pane"><div class="rowhead"><div><div class="kicker" id="section"></div><h1 id="name"></h1><div class="minor" id="location"></div></div><div class="actions topact"><a id="map" class="light">看位置</a><a id="walklink" class="light">楼层路线</a><a id="look" class="act">看全景</a></div></div>
-<div class="duo"><figure class="panel snap"><div class="hero"><a id="large" target="_blank"><img id="photo" alt="游戏中楼前视角"></a><label>存档重绘</label><span id="number"></span></div><div id="strip" class="strip"></div><figcaption class="figbody"><div class="picrow"><div><div class="caps"><span id="short"></span><span class="flag" id="nature"></span></div><p id="basis"></p></div><button id="copy" class="act">复制传送命令</button></div></figcaption></figure>
+<div class="duo"><figure class="panel snap"><div class="hero"><a id="large" target="_blank"><img id="photo" alt="游戏中楼前视角"></a><label>存档重绘</label><span id="number"></span></div><div id="strip" class="strip"></div><figcaption class="figbody"><div class="picrow"><div><div class="caps"><span id="short"></span><span class="flag" id="nature"></span></div><p id="basis"></p></div><div class="actions"><a id="outer" class="light" href="walk.html">从二校门走来</a><button id="copy" class="act">复制传送命令</button></div></div></figcaption></figure>
 <section class="panel area"><div id="facts" class="facts"></div><h3>建模依据</h3><p id="note"></p><div id="src" class="src minor"></div><div class="linkrow" id="links"></div></section></div>
 <section id="compares" class="panel details">
 <div class="rowhead"><h3>建筑轮廓与存档投影</h3><div class="actions"><button class="back" id="togglePlan">显示或隐藏地图线</button><button class="back" id="toggleVox">显示或隐藏存档</button></div></div>
@@ -59,6 +59,7 @@ function show(j){
  $('nature').className='flag'+(r&&r[7]==='推定'?' guess':'');
  $('copy').textContent=fly?'复制空中坐标':'复制门前传送';
  $('copy').onclick=()=>clip(tp(vs[1]));
+ $('outer').hidden=!r;$('outer').href='walk.html#b'+ix(o.i)+'/'+(j+1);
  $('strip').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('selected',i===j));
  $('table').querySelectorAll('tbody tr').forEach((b,i)=>b.classList.toggle('seen',i===j))
 }

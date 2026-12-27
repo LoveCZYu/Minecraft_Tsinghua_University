@@ -140,9 +140,10 @@ function chooseRoom(index,change=false){
  text($('roomName'),tr(cn,en));text($('lookFor'),tr(desc,eng));
  $('goRoom').href=route;$('goVR').href=vr;
  $('lecture').src='media/seat-'+key+(seated?'-sit':'')+'.webp';$('lecture').alt=tr(cn,en);
+ text($('copyRoom').querySelector('span'),seated?tr('复制椅旁传送 · 家具版','Copy seat command · Furniture'):tr('复制教室传送命令','Copy classroom command'));
  text($('pose'),seated?tr('看教室全貌','Room view'):tr('坐下来看看','View from a seat'));
  $('pose').setAttribute('aria-pressed',String(seated));
- $('copyRoom').onclick=()=>copyValue('/function qinghua:study/'+key)
+ $('copyRoom').onclick=()=>copyValue('/function qinghua:'+(seated?'seat/':'study/')+key)
 }
 for(const [i,[key,no,cn,en]]of lectureSet.entries()){
  const b=button($('sampleList'),no,()=>chooseRoom(i,true)),im=new Image();im.loading='lazy';im.src='media/seat-'+key+'-thumb.webp';im.alt='';b.prepend(im);b.title=cn+' / '+en

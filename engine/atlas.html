@@ -77,7 +77,7 @@ aside{min-height:0;display:flex;flex-direction:column;border-right:1px solid var
 <div class="tools"><div class="search"><svg><use href="#searchIcon"/></svg><input id="search" type="search" placeholder="搜楼名、商户、房号或 #编号" aria-label="搜索地点"><button id="drawerClose" aria-label="关闭地点菜单">关闭</button></div>
 <div id="categories"><select id="group" aria-label="按区域查看"><option value="*">地面与室内</option><option value="air">空中俯瞰</option><option value="lifts">电梯</option><option value="study">教室与讲堂</option><option value="rooms">水磨房号</option><option value="buildings">逐栋位置</option><option value="all">全部地点</option></select><span id="amount"></span></div></div>
 <ul id="locations"></ul>
-<div class="foot"><a href="lifts.html">电梯</a>　<a href="routes.html">楼层路线</a>　<a href="catalog.html">逐栋核对</a>　<a href="清华园全图.png">全图</a><br>全景按存档重绘，实际画面以游戏为准。<br>地理数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a></div>
+<div class="foot"><a href="lifts.html">电梯</a>　<a href="routes.html">楼层路线</a>　<a href="walk.html">二校门出发</a>　<a href="catalog.html">逐栋核对</a>　<a href="清华园全图.png">全图</a><br>全景按存档重绘，实际画面以游戏为准。<br>地理数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a></div>
 </aside>
 <section id="scene" aria-label="清华园游览区">
 <div id="wrapper"><canvas id="globe"></canvas><canvas id="fallback" hidden></canvas></div><canvas id="map" hidden></canvas>
@@ -99,7 +99,7 @@ aside{min-height:0;display:flex;flex-direction:column;border-right:1px solid var
 </section>
 </main>
 <dialog id="dialog"><h2>游览清华园</h2>
-<p><a href="清华园全图.png" target="_blank">查看校园全图</a>　<a href="routes.html">查看楼层与路线</a>　<a href="catalog.html">逐栋核对</a></p>
+<p><a href="清华园全图.png" target="_blank">查看校园全图</a>　<a href="walk.html">从二校门走到楼前</a>　<a href="routes.html">查看楼层与路线</a>　<a href="catalog.html">逐栋核对</a></p>
 <p>在全景中拖动鼠标转身，滚轮调整视野。用左右方向键切换站点，或在地图上点选建筑。搜索框可查找楼名、水磨房号或建筑编号。地图里的虚线包括水磨园区。标为俯看的位置需先开启飞行。</p>
 <p>点击“复制传送命令”，回到清华园存档，按 <code>T</code> 后粘贴并回车。空中坐标须先双击空格进入飞行。右键导览书可翻页传送，找不到书时输入 <code>/function qinghua:guide</code>。</p>
 <p>地图朝向以校园主轴为准，顶部接近北。轮廓按米换算，室内布局、楼高、树种和部分立面为估算。全景为存档的独立渲染，未使用游戏光影截图。</p>

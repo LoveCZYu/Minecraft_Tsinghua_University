@@ -107,7 +107,8 @@ public final class CampusLifts implements ModInitializer {
     private static void start(MinecraftServer server) {
         if(server.getCommandFunctionManager().getFunction(SIGNATURE).isEmpty())return;
         boolean extended=server.getCommandFunctionManager().getFunction(Identifier.of("qinghua","classrooms")).isPresent();
-        registry(extended?"/shafts.tsv":"/shafts-v1.tsv");
+        boolean seats=server.getCommandFunctionManager().getFunction(Identifier.of("qinghua","seats")).isPresent();
+        registry(seats?"/shafts.tsv":extended?"/shafts-v11.tsv":"/shafts-v1.tsv");
         history=server.getSavePath(WorldSavePath.ROOT).resolve("data").resolve("tsinghua_lifts");
         try {
             Files.createDirectories(history);

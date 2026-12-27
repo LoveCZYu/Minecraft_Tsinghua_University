@@ -36,3 +36,8 @@
 #mods a{font-size:14px;color:var(--plum);border-bottom:1px solid #a27898}
 @media(max-width:880px){.courseGrid{grid-template-columns:1fr;gap:26px}.classNote{padding:0;gap:20px}.classNote h3{margin:6px 0 8px}.classNote p{font-size:16px}.courseActions{margin-bottom:19px}.courseCaption{margin-top:21px;padding-top:17px}}
 @media(max-width:590px){#sampleList{gap:7px;margin-top:10px}#sampleList button{font-size:11px;letter-spacing:-.025em;gap:4px}#sampleList img{aspect-ratio:5/4}#pose{padding:8px 12px;font-size:13px;right:9px;bottom:9px}.classNote p{font-size:15px}.courseCaption{font-size:12px}}
+
+.walkjump{display:flex;align-items:center;gap:24px;justify-content:space-between;margin-bottom:clamp(45px,5.5vw,85px);border-top:1px solid var(--stroke);padding-top:30px}
+.walkjump b{font:600 clamp(22px,2.1vw,34px)/1.33 var(--serif)}.walkjump p{max-width:760px;margin:10px 0 0;line-height:1.85;color:var(--slate);font-size:16px}.walkjump a{flex-shrink:0}
+#atlas.feature{padding-bottom:36px}
+@media(max-width:670px){.walkjump{flex-wrap:wrap;gap:18px}.walkjump p{font-size:15px}#atlas.feature{padding-bottom:28px}}

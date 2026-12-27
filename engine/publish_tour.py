@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 WEB=Path('docs/tour')
 local=Path('work/offline/Tsinghua-Guide')
 images=Path('previews')
-pages=('routes.html','campus.html','catalog.html','lifts.html','清华园全图.png','资料来源.txt')
+pages=('walk.html','routes.html','campus.html','catalog.html','lifts.html','清华园全图.png','资料来源.txt')
 def webpicture(path):
  target=WEB/path
  kind=path.parent.name
@@ -14,7 +14,7 @@ def webpicture(path):
     target=WEB/images/'scene'/(path.stem+'.js')
  if target.exists() and target.stat().st_mtime>=path.stat().st_mtime:return
  with Image.open(path) as original:
-    s={'doors':(480,289),'lettering':(600,338),'rooms':(640,374),'classrooms':(720,420),'routes':(688,402),'360':(2048,1024)}[kind]
+    s={'doors':(480,289),'lettering':(600,338),'rooms':(640,374),'classrooms':(720,420),'seatviews':(960,540),'routes':(688,402),'360':(2048,1024)}[kind]
     original.thumbnail(s,Image.Resampling.LANCZOS)
     if kind=='360':
         buf=io.BytesIO()
@@ -30,7 +30,7 @@ def site():
  for n in ['campus.webp']:shutil.copyfile(images/n,WEB/images/n)
  for n in ['floors']:shutil.copytree(images/n,WEB/images/n,dirs_exist_ok=True)
  shutil.copytree('audit',WEB/'audit',dirs_exist_ok=True)
- for cat in ['routes','rooms','classrooms','lettering','doors','360']:
+ for cat in ['routes','rooms','classrooms','seatviews','lettering','doors','360']:
     (WEB/images/('scene' if cat=='360' else cat)).mkdir(exist_ok=True)
     with ThreadPoolExecutor(4)as pool:list(pool.map(webpicture,(images/cat).glob('*.jpg')))
     print(cat,'ready',flush=True)
@@ -47,8 +47,9 @@ def offline():
  shutil.copytree('audit',dst/'audit',dirs_exist_ok=True)
  (dst/images).mkdir(exist_ok=True)
  shutil.copyfile(images/'campus.webp',dst/images/'campus.webp')
- for n in ['routes','rooms','classrooms','lettering','doors','floors','scene']:
-    shutil.copytree(images/n,dst/images/n,dirs_exist_ok=True)
+ for n in ['routes','rooms','classrooms','seatviews','lettering','doors','floors','scene']:
+    if (images/n).is_dir():shutil.copytree(images/n,dst/images/n,dirs_exist_ok=True)
+    elif n=='seatviews'and (WEB/images/n).is_dir():shutil.copytree(WEB/images/n,dst/images/n,dirs_exist_ok=True)
  out=Path('releases')/'Tsinghua-Offline-Guide.zip'
  with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=4)as zip:
     for f in sorted(local.rglob('*')):

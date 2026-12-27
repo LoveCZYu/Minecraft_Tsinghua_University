@@ -29,4 +29,5 @@ def integrate(fn):
  pages[0].append(link('\n更多楼馆 →',2));pages[1].extend([link('\n← 首页  ',1),link('继续 →',3)])
  pages[2].extend([link('\n← 上一页  ',2),link('首页',1)])
  writefile(fn/'classrooms.mcfunction',book(pages).replace('title:"清华园导览"','title:"清华园教室簿"'))
+ writefile(fn/'seats.mcfunction','function qinghua:classrooms')
  print('Classroom guide',len(r),'rooms',len(pages),'pages')

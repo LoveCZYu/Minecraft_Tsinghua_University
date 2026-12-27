@@ -52,9 +52,11 @@
 1. 清华[教室导览](https://vr.tsinghua.edu.cn/jsdl1.jhtml)中的 23 项公开浏览页覆盖 22 个楼馆或分区，三教一段和二段在本项目中合并展示。共收录 364 处教学空间。多数房间按示意图和室内实景拟合，舜德楼及自强科技楼 5 号楼的 31 间只有楼层与房间实景作为主要依据。东阶和西阶的内门按实景和空间估排。
 2. 透视图会变形。游戏内的墙、门、课桌按方格摆放，座位容量不能由模型反推。阶梯教室用抬高的后排表示高差。非教学区和未取得图像的楼层仍含按用途布置的空间。楼内图以普通版存档重绘，家具版的部分桌椅及窗帘可交互。
 3. 两份世界都从导出的区域文件读取。门扇按可打开处理，桌椅顶面不作为通路。364 处均有步行路径。69 处与楼门同层，271 处另有不走楼梯的电梯路径，24 处仅算出楼梯路径。4 个讲堂另设的开口也能从楼门到达。路径仅供游戏内游览。
-4. 家具版包含 121,803 个椅子方块、19 个凳子、110,644 个桌子方块和 909 组两格高的窗帘。数量由导出的存档回读，包含外围和示意房间。装有光影的独立实例实坐了 26 处座位，覆盖 15 种方块。记录了右键就坐和潜行起身后的状态，也操作了六教的蓝帘。其余座位未逐个试坐。
+4. 家具版包含 121,875 个椅子方块、19 个凳子、110,709 个桌子方块和 677 组两格高的窗帘。数量从导出的存档回读，包含外围和示意房间。教室内登记了 6,495 把椅子，其中 5,526 把紧邻从楼门可走到的空格。其余座椅可能需要隔着桌面交互，或在阶梯上就座。每间选一处，在带光影的独立客户端瞄准椅子、坐下、截图并起身。另抽查过图书馆、水磨、澜园、宿舍等区域，并操作了六教蓝帘。
+5. [二校门出发的步行图](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/walk.html)按两个存档分别计算。从出生点 X 0、Y 64、Z 16 到 763 处有入口的轮廓共 1,473 个入口点均有路线。按四个水平方向逐格行走，允许半格高差和方向相符的楼梯。路线优先已铺路面，穿过室内和门的代价较高。步行米数包含台阶高差，用于游戏，不等于现实步行距离。算法未模拟人群和门扇开合的全过程。
 
-[教学空间与实景](docs/tour/audit/教室与实景.csv) · [家具版可走路线](docs/tour/audit/家具版教室路线.csv) · [家具分布](docs/tour/audit/家具布置.csv) · [存档方块数](docs/tour/audit/模组方块.csv) · [座位实机记录](docs/tour/audit/座椅实坐.csv)
+
+[教学空间与实景](docs/tour/audit/教室与实景.csv) · [家具版可走路线](docs/tour/audit/家具版教室路线.csv) · [家具分布](docs/tour/audit/家具布置.csv) · [存档方块数](docs/tour/audit/模组方块.csv) · [逐间实坐记录](docs/tour/audit/逐间座位实拍.csv) · [其他区域抽查](docs/tour/audit/座椅实坐.csv)
 
 ## English summary
 
@@ -62,4 +64,4 @@ The grid is centred at the Old Gate. One horizontal cell spans one metre. We com
 
 Nine cases above still warrant particular attention. A further 307 have local differences, 444 are close to their reference outlines, 32 are open or overlapping structures, and four are marked as construction areas. These figures describe agreement with the input map. They do not establish ground accuracy or completeness. Entrance clearance and walk routes are checked against game geometry. Most fine detail remains estimated. See [attribution and limits](CREDITS.md).
 
-Both exports were read back from the region files. There are 364 classroom walks, including 271 with a lift alternative, 69 on the entry floor and 24 for which only a stair route was found. These are game routes. The 26 in-game seating trials cover 15 chair block types. Real classroom capacities and the location of every lift are unknown.
+Both exports were read back from the region files. There are 364 classroom walks, including 271 with a lift alternative, 69 on the entry floor and 24 for which only a stair route was found. These are game routes. One aisle seat in each of the 364 teaching spaces was photographed in-game. The outdoor map covers 1,473 entrance points for 763 footprints. Both exports were checked for navigable routes from the Old Gate. Real classroom capacities and the location of every lift are unknown.

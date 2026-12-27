@@ -56,6 +56,8 @@
 </div><p class="micro" data-en="Map drawn from the world save. Most guide labels, floor plans and audit records are in Chinese.">地图由游戏存档绘制。全景采用独立渲染，可在浏览器里拖动环视。</p>
 </section>
 
+<div class="wrap walkjump"><div><b data-en="Walk to a building entrance">从二校门走到楼前</b><p data-en="Select one of 1,473 entry points to see a walk across the game map. Move the slider to follow the route, then continue inside using floor plans.">沿存档里的路去图书馆、主楼或食堂。选一处入口，拖动滑块看沿途坐标，到了楼门再接着查楼层。</p></div><a class="btn solid" href="tour/walk.html#b230/2"><span data-en="Explore walking routes">查看步行路线</span><svg><use href="#arrow"/></svg></a></div>
+
 <section id="inside" class="dark"><div class="wrap feature">
 <div class="heading"><div><span class="kicker">02　/　INSIDE TSINGHUA</span><h2 data-en="Beyond the front door">走进楼内</h2></div><a class="textlink" href="tour/routes.html"><span data-en="Explore floor plans">查看楼层与路线</span><svg><use href="#arrow"/></svg></a></div>
 <div class="insideGrid"><figure class="detailPhoto"><img id="detailPhoto" src="media/mc-west.webp" width="1360" height="765" loading="lazy" alt=""><figcaption id="detailLabel">逸夫馆　/　Yifu Library</figcaption></figure>
@@ -71,7 +73,7 @@
 <div><div class="courseActions"><a id="goRoom" class="textlink" href="tour/routes.html#t362/6A001"><span data-en="Floor plan & route">楼层与走法</span><svg><use href="#arrow"/></svg></a><a class="textlink" id="goVR" href="https://vr.tsinghua.edu.cn/jsdl1.jhtml" target="_blank" rel="noreferrer"><span data-en="University panorama">校方实景</span><svg><use href="#external"/></svg></a></div>
 <button class="btn solid" id="copyRoom"><svg><use href="#copy"/></svg><span data-en="Copy classroom command">复制教室传送命令</span></button></div>
 </article></div>
-<p class="courseCaption" data-en="Captured in the Furniture world. Right-click a chair with an empty hand to sit, then press Shift to stand up. The guide links each of the 364 spaces to its university panorama. Room geometry and furniture placement are approximate.">画面来自家具版存档。空手右键点椅子坐下，按 Shift 起身。364 处教学空间均附校方全景链接，房间尺寸、门位和桌椅布置为近似复原。</p>
+<p class="courseCaption" data-en="Captured in the Furniture world. Right-click a chair with an empty hand to sit, then press Shift to stand up. All 364 entries include a seated screenshot and a link to the university panorama. Room geometry and furniture placement are approximate.">画面来自家具版存档。空手右键点椅子坐下，按 Shift 起身。导览中的 364 处教学空间均附一张游戏座位实拍和对应的校方全景链接。房间尺寸、门位与桌椅布置为近似复原。</p>
 </div></section>
 
 <section id="survey" class="wrap feature">
@@ -93,13 +95,13 @@
 <div class="heading"><div><span class="kicker">05　/　DOWNLOADS</span><h2 data-en="Start at the Old Gate">从二校门出发</h2></div><a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest" class="textlink" target="_blank" rel="noopener"><span data-en="GitHub Releases">GitHub 发行页</span><svg><use href="#external"/></svg></a></div>
 <div class="downloads"><div class="how"><h3>Java Edition 1.21.1</h3><ol><li data-en="Pick Standard for vanilla play or Furniture for interactive seating and curtains. Extract the world folder into saves. Leave resources.zip intact.">普通版可直接用原版游玩，家具版支持坐下和开合窗帘。把解压出的世界文件夹放进 saves，保留 resources.zip。</li>
 <li data-en="Before opening Furniture, install Fabric for 1.21.1, Fabric API and both furniture mods below. Opening it without the mods can permanently remove furnishings.">家具版须先装 Fabric 1.21.1、Fabric API 和下方两款家具模组。缺少模组时打开存档可能导致家具丢失。</li>
-<li data-en="Right-click the guidebook. Select the classroom directory or run /function qinghua:classrooms. Add Tsinghua Lifts for moving cabins in either world.">右键导览书领取教室簿，或输入 /function qinghua:classrooms。两个存档都可选装清华园电梯。</li></ol>
+<li data-en="Right-click the guidebook. In Furniture, run /function qinghua:seats to pick a seat. Add Tsinghua Lifts for moving cabins in either world.">右键导览书选择教室簿或座位簿。家具版可输入 /function qinghua:seats。两个存档都可选装清华园电梯。</li></ol>
 <div id="mods"><a target="_blank" rel="noreferrer" href="https://modrinth.com/mod/fabric-api/versions?g=1.21.1">Fabric API ↗</a><a target="_blank" rel="noreferrer" href="https://modrinth.com/version/8xUs6Teu">Another Furniture 4.0.2 ↗</a><a target="_blank" rel="noreferrer" href="https://modrinth.com/version/x2pXgG0s">Macaw’s Furniture 3.4.1 ↗</a></div>
 <a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/blob/main/PLAY.md" class="textlink" target="_blank" data-en="Setup and commands ↗">安装说明和常用命令 ↗</a></div>
 <div id="files">
 <a data-file="Tsinghua-University-Furniture-1.21.1.zip"><div><b data-en="Furniture world">清华园 · 家具漫游</b><small>FABRIC 1.21.1　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
 <a data-file="Tsinghua-University-Java-1.21.1.zip"><div><b data-en="Standard world">清华园 · 普通存档</b><small>JAVA 1.21.1　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
-<a data-file="Tsinghua-Lifts-1.1.0-fabric-1.21.1.jar"><div><b data-en="Optional lift mod">清华园电梯模组</b><small>FABRIC　/　JAR</small></div><svg><use href="#dl"/></svg></a>
+<a data-file="Tsinghua-Lifts-1.1.1-fabric-1.21.1.jar"><div><b data-en="Optional lift mod">清华园电梯模组</b><small>FABRIC　/　JAR</small></div><svg><use href="#dl"/></svg></a>
 <a data-file="Tsinghua-Offline-Guide.zip"><div><b data-en="Full offline guide">离线全景与逐栋资料</b><small>164 PANORAMAS　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
 <a data-file="Tsinghua-University-Film-1080p.mp4"><div><b data-en="Campus film">清华园宣传片</b><small>1080P　/　MP4　/　01:20</small></div><svg><use href="#dl"/></svg></a>
 </div></div></div></section>

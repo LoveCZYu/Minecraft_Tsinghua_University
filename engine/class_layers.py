@@ -25,6 +25,7 @@ def fit_note(r):
 def uncertainty(r):
  return {'zone':'楼层和教室实景可查，房间位置按游戏空间估排。','hall':'参考讲台和出入口实景，室内尺寸与门位为估计。'}.get(r.get('placement'),'参考校方平面示意和全景。门位、座位和尺寸为方块近似。')
 def add(data,grid,pack_route):
+ actual=read('work/seat_points') if Path('work/seat_points.json').is_file()else {}
  aux=read('work/v2');sources=read('data/class_sources')
  by=collections.defaultdict(list);record=[];counts=collections.Counter()
  for r in ordered():by[r['b']].append(r)
@@ -55,13 +56,16 @@ def add(data,grid,pack_route):
         cmd='/function qinghua:study/'+key;source=sources[str(r['plan'])]
         vr=source['viewer']+'#'+r['node']
         routes[name]=dict(group=hs[r['h']+64]+' · '+('研讨室'if name.endswith('S') else '教室和讲堂'),w=route,l=alt,c=camera(r),cmd=cmd,study=key,scene=None,src=vr,original=source['page'],fit=fit_note(r),note=uncertainty(r))
-        record.append([ix,title,name,hs[r['h']+64],*r['door'],r['h']+64,r['out'],r['seats'],fit_note(r),r['foot']['length'],'乘梯'if alt else '同层步行'if r['h']==0 else '仅楼梯',source['page'],vr,cmd,uncertainty(r)])
+        routes[name]['seated']=any((f/(key+'.jpg')).is_file() for f in (Path('previews/seatviews'),Path('docs/tour/previews/seatviews')))
+        record.append([ix,title,name,hs[r['h']+64],*r['door'],r['h']+64,r['out'],actual.get(key,{}).get('placed',r['seats']),fit_note(r),r['foot']['length'],'乘梯'if alt else '同层步行'if r['h']==0 else '仅楼梯',source['page'],vr,cmd,uncertainty(r)])
         counts['rooms']+=1;counts['lift']+=bool(alt);counts['on_grade']+=r['h']==0
     counts['levels']+=len(hs)
     a0,b0=next(iter(routes.values()))['w'][:2]
     import math
     yaw=round(math.degrees(math.atan2(a0[0]-b0[0],b0[2]-a0[2])))
-    data[code]=dict(yaw=yaw,name=title,short=SHORT.get(ix,''),start='楼门',box=box,hs=hs,deflt=FOCUS.get(ix,first['cn']),scene=None,ix=ix,labels=[],lifts=lifts,routes=routes,pano=[],teaching=True)
+    doors=[d for d in read('work/doors')if d['ix']==ix]
+    out=1+min(range(len(doors)),key=lambda j:math.hypot(doors[j]['x']-a0[0],doors[j]['z']-a0[2]))
+    data[code]=dict(outside=out,yaw=yaw,name=title,short=SHORT.get(ix,''),start='楼门',box=box,hs=hs,deflt=FOCUS.get(ix,first['cn']),scene=None,ix=ix,labels=[],lifts=lifts,routes=routes,pano=[],teaching=True)
  with Path('audit/教室与实景.csv').open('w',encoding='utf-8-sig',newline='')as fp:
     w=csv.writer(fp);w.writerow(['建筑编号','楼馆','房号','楼层','门 X','门 Z','脚下 Y','门朝向（游戏）','布置座位数（游戏）','家具参考','游戏步行米数','其他走法或仅楼梯','校方介绍','校方全景','游戏命令','范围说明']);w.writerows(record)
  print('Teaching guide',dict(counts),flush=True)

@@ -14,7 +14,7 @@
 | --- | --- |
 | [家具版 ZIP](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Furniture-1.21.1.zip) | 解压到 `saves`。先装 Fabric 1.21.1 和下文的三项依赖，再开 `Tsinghua_Furniture` |
 | [普通版 ZIP](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Java-1.21.1.zip) | 解压出 `Tsinghua` 文件夹，放进所用实例的 `saves` |
-| [清华园电梯 JAR](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-Lifts-1.1.0-fabric-1.21.1.jar) | 选装。Java 21、Fabric 1.21.1 和 [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1)，放入 `mods` |
+| [清华园电梯 JAR](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-Lifts-1.1.1-fabric-1.21.1.jar) | 选装。Java 21、Fabric 1.21.1 和 [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1)，放入 `mods` |
 | [离线导览 ZIP](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Offline-Guide.zip) | 完整解压，打开 `Tsinghua-Guide/index.html`。含全景、楼层图、逐栋记录和视频 |
 | [宣传片 MP4](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-University-Film-1080p.mp4) | 1080p，80 秒，24 个镜头，含中英地名与原创配乐 |
 
@@ -24,7 +24,9 @@
 
 ## 在清华上一堂课
 
-[六教 6A001](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t362/6A001) 的橙白写字板椅、[新水利馆 407](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t235/407) 的红色软座和[自强科技楼 5313](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t268/5313) 的电脑桌都可以进游戏看。[切换实机座位视角](https://loveczyu.github.io/Minecraft_Tsinghua_University/#classes) · [26 个座位的实坐记录](docs/tour/audit/座椅实坐.csv)
+家具版输入 `/function qinghua:seats` 领取座位簿，选房号后会站到椅子旁边。
+
+[六教 6A001](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t362/6A001) 的橙白写字板椅、[新水利馆 407](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t235/407) 的红色软座和[自强科技楼 5313](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t268/5313) 的电脑桌都可以进游戏看。[切换实机座位视角](https://loveczyu.github.io/Minecraft_Tsinghua_University/#classes) · [364 处逐间实坐记录](docs/tour/audit/逐间座位实拍.csv) · [图书馆、澜园与水磨等抽查](docs/tour/audit/座椅实坐.csv)
 
 <a href="https://loveczyu.github.io/Minecraft_Tsinghua_University/#classes"><img src="docs/media/seat-j362_6a001.webp" width="49%" alt="六教 6A001 · Writing tablet chairs"> <img src="docs/media/seat-j235_407.webp" width="49%" alt="新水利馆 407 · Lecture theatre"></a>
 
@@ -34,6 +36,8 @@
 
 | 想去的地方 | 浏览器导览 | 游戏内按 T 输入 |
 | --- | --- | --- |
+| 从二校门走到楼前 | [逸夫馆内院门](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/walk.html#b230/2) · [大礼堂](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/walk.html#b232/1) | `/function qinghua:home` |
+| 家具版座位簿 | [6A001 实机视角](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t362/6A001) | `/function qinghua:seats` |
 | 教室和报告厅 | [六教 A 区](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t362/6A101) · [建华楼](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#t462/A101) | `/function qinghua:classrooms` |
 | 二校门与大草坪 | [全景漫游](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/campus.html#v140) | `/function qinghua:home` |
 | 逸夫馆内院门至北馆 | [一层连廊路线](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/routes.html#lib) | `/function qinghua:west` |
@@ -68,15 +72,15 @@
 
 ## English
 
-[Project page](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en) · [Watch the film](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en#film) · [Furniture world](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Furniture-1.21.1.zip) · [Standard world](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Java-1.21.1.zip) · [Offline tour](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Offline-Guide.zip) · [Lift mod](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-Lifts-1.1.0-fabric-1.21.1.jar)
+[Project page](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en) · [Watch the film](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en#film) · [Furniture world](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Furniture-1.21.1.zip) · [Standard world](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-University-Java-1.21.1.zip) · [Offline tour](https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/Tsinghua-Offline-Guide.zip) · [Lift mod](https://loveczyu.github.io/Minecraft_Tsinghua_University/download/Tsinghua-Lifts-1.1.1-fabric-1.21.1.jar)
 
 Walk from the Old Gate to the Auditorium, take the passage from Yifu Library to the North Library or descend to the ice rink. The Shuimo campus includes 11 above-ground buildings, a G level and an LG teaching wing. A directory links 132 room numbers to their doors.
 
 **Play in Java Edition 1.21.1.** Extract the `Tsinghua` folder into your instance’s `saves` directory. Keep `resources.zip` intact. Open the world in Singleplayer and right-click the guidebook. Press T and run `/function qinghua:guide` for a replacement book, `/function qinghua:rooms` for the room directory or `/function qinghua:lifts` for the lift directory.
 
-**Furniture world.** Extract `Tsinghua_Furniture` into `saves`. Before opening it, install Fabric for 1.21.1 and [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1), [Another Furniture 4.0.2](https://modrinth.com/mod/another-furniture/version/8xUs6Teu) and [Macaw’s Furniture 3.4.1](https://modrinth.com/mod/macaws-furniture/version/x2pXgG0s). Restart the game, then choose **清华园 · 家具漫游**. Right-click a seat with an empty hand, press Shift to get up and right-click a curtain to move it. Missing mods can remove furnishings when you save. Use the separate standard download for vanilla play. [In-game views](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en#classes) · [26 seating observations](docs/tour/audit/座椅实坐.csv)
+**Furniture world.** Extract `Tsinghua_Furniture` into `saves`. Before opening it, install Fabric for 1.21.1 and [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1), [Another Furniture 4.0.2](https://modrinth.com/mod/another-furniture/version/8xUs6Teu) and [Macaw’s Furniture 3.4.1](https://modrinth.com/mod/macaws-furniture/version/x2pXgG0s). Restart the game, then choose **清华园 · 家具漫游**. Right-click a seat with an empty hand, press Shift to get up and right-click a curtain to move it. Missing mods can remove furnishings when you save. Use the separate standard download for vanilla play. [In-game views](https://loveczyu.github.io/Minecraft_Tsinghua_University/?lang=en#classes) · [364 classroom seat observations](docs/tour/audit/逐间座位实拍.csv)
 
-**Teaching spaces.** Run `/function qinghua:classrooms` to browse 364 rooms across 22 buildings or wings. All have links to [university panoramas](docs/tour/audit/教室与实景.csv). Both worlds provide a walkable route to every listed classroom, with same-floor or lift alternatives for 340. These are game routes. Seat counts, decorations and door positions are estimates. The 31 teaching rooms at Ziqiang and Shunde use approximate in-game layouts within documented floors.
+**Teaching spaces.** Use [the walking map](https://loveczyu.github.io/Minecraft_Tsinghua_University/tour/walk.html) to get from the Old Gate to a door. Run `/function qinghua:classrooms` to browse 364 rooms across 22 buildings or wings. In Furniture, `/function qinghua:seats` takes you to the seat directory. We sat down and stood up at one seat in every listed teaching space. All have links to [university panoramas](docs/tour/audit/教室与实景.csv). Both worlds provide a walkable route to every listed classroom, with same-floor or lift alternatives for 340. These are game routes. Seat counts, decorations and door positions are estimates. The 31 teaching rooms at Ziqiang and Shunde use approximate in-game layouts within documented floors.
 
 **Optional moving lifts.** With Java 21, Fabric Loader for 1.21.1 and [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1), place the lift JAR in your instance’s `mods` folder. Step onto the gold pad, pick a floor and wait for the doors to open. In vanilla, select a floor in chat for instant travel. [Each of the 135 lifts was ridden](docs/tour/audit/电梯实乘.csv) from the ground floor to one selected destination. All 854 landing positions were checked against saved block data.
 

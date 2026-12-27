@@ -116,6 +116,7 @@ def substitute():
     for x,y,z,f,shade,display in r['curtains']:
         ii=y+15;zz=z+1472;xx=x+896
         if (x,y-2,z) in reserved or any(v[ii:ii+2,zz,xx]):continue
+        if '_chair[' in p[v[ii-1,zz,xx]]:continue
         if any((x,z)==tuple(r[s])for s in ('door','inside','outside')):continue
         for inc,vert in enumerate(('down','up')):
             v[ii+inc,zz,xx]=putstate(state('another_furniture:'+shade+'_curtain',f,',vertical='+vert+',horizontal=single,open=false'),'curtain')

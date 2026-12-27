@@ -35,7 +35,7 @@ python -m venv .venv
 python build_campus.py furniture furniture_zip
 ```
 
-`furniture` 将书桌、座椅等预留位置转换成两款模组的方块标识，为教学空间写入自制外观。结果在 `work/Furnished`，打包后解压出的目录名是 `Tsinghua_Furniture`。为复查实际保存的路线，转换后再次读取家具世界。两款模组的 JAR 仅在进入游戏时需要。保留约 6 GB 可用空间放置体素数组，制作全景和视频需要更多空间。
+`furniture` 将书桌、座椅等预留位置转换成两款模组的方块标识，为教学空间写入自制外观。结果在 `work/Furnished`，打包后解压出的目录名是 `Tsinghua_Furniture`。为复查实际保存的路线，转换后再次读取家具世界。`seat_points` 在每间教室找出与室内步行图相接的座位，生成家具版座位簿。两款模组的 JAR 仅在进入游戏时需要。保留约 6 GB 可用空间放置体素数组，制作全景和视频需要更多空间。
 
 `data/classrooms.json` 保存房间编号、拟合的方格范围和公开全景编号，`data/class_sources.json` 与 `data/campus_sources.json` 保存校方链接。路线上未能确认的现实位置在导览中有说明。游戏实坐和实乘的 CSV 来自实机取景，生成世界不会自动产生游玩记录。
 
@@ -58,6 +58,8 @@ python engine/publish_tour.py offline
 ```
 
 导览依赖 `read` 的结果。渲染器使用 OpenMP、Windows 二进制流与本机的微软雅黑、华文楷体、Consolas 等字体。所有 360° 画面和逐栋取景从世界投影和方块数据重新绘制，需要较多时间与额外磁盘空间。导览全景按需从本地脚本载入，浏览器不需要连接后台。Web 版降低单张图片分辨率，离线版保留高分辨率全景。首页的实机录像与文字说明由项目页单独维护。
+
+`footways.py` 和 `footways.cpp` 读取台阶、楼梯、铺装及建筑轮廓，按半格高差求户外路线。`approach_map.py` 生成 `walk.html`。座位照片位于 `docs/tour/previews/seatviews`，来自单独的游戏拍摄。全新构建沿用发布的照片，房间改动后需对相应教室重新取景。
 
 ## 影片
 

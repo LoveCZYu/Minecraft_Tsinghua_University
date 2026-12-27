@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tsinghua_lifts",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": "清华园电梯 / Tsinghua Campus Lifts",
   "description": "Rideable lifts for the Tsinghua University campus world. Includes a floor panel, moving cars and arrival chimes.",
   "license": "MIT",

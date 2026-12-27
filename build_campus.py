@@ -36,6 +36,7 @@ def furniture():
     call("furniture_variant")
     call("reopen", "furniture")
     call("seats_read")
+    call("seat_points")
 
 
 def package_world(OUT, folder, world_file):
@@ -52,6 +53,14 @@ def package_world(OUT, folder, world_file):
         for f in ("CREDITS.md", "PLAY.md"):
             if Path(f).is_file():
                 z.write(f, folder + "/" + f)
+    # Resolve the same root folder that the launcher will display after extraction.
+    with zipfile.ZipFile(target) as archive:
+        members = archive.namelist()
+        required = ("level.dat", "resources.zip", "data/idcounts.dat", "region/r.0.0.mca",
+                    "datapacks/Qinghua/pack.mcmeta", "datapacks/Qinghua/data/qinghua/function/guide.mcfunction")
+        if any(not name.startswith(folder + "/") for name in members) or any(
+                folder + "/" + name not in members for name in required):
+            raise RuntimeError("The archive must open as one complete world folder.")
     print("World archive", target.name, target.stat().st_size, "bytes", flush=True)
 
 
@@ -71,6 +80,7 @@ def renderer():
                     "-o", "work/view.exe"], check=True, env=env)
     subprocess.run([str(compiler), "-std=c++17", "-O3", "-fopenmp", "-ffast-math", "-march=native", "-static",
                     "engine/sightlines.cpp", "-o", "work/sight.exe"], check=True, env=env)
+    subprocess.run([str(compiler), "-std=c++17", "-O3", "-static", "engine/footways.cpp", "-o", "work/footways.exe"], check=True, env=env)
     call("tour")
 
 
@@ -85,7 +95,10 @@ def guide():
     call("fronts","plan")
     call("sightlines")
     call("fronts")
-    for name in ("audit", "cartography", "printmap", "plan_layers", "pages", "bind"):
+    call("footways", "standard")
+    if (ROOT / "work/furniture_reopened.npy").is_file():
+        call("footways", "furniture")
+    for name in ("audit", "cartography", "printmap", "plan_layers", "pages", "bind", "approach_map"):
         call(name)
 
 

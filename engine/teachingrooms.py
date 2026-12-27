@@ -19,6 +19,22 @@ def mapped(index):
  w,u=np.mgrid[z-5:d+6,a-5:c+6]
  return a-5,z-5,intersects_xy(f.g,u,w)
 def shell():
+ # The first teaching building has two stair groups opposite its classroom strip.
+ # Remove the provisional stair and its old oak bench grid on the two illustrated floors.
+ a,z,shape=mapped(336)
+ inner1=inner(shape.astype('u1')).astype(bool)
+ wing=V[:,Z0+z:Z0+z+shape.shape[0],X0+a:X0+a+shape.shape[1]]
+ for y in [0,4,9]:
+    wing[Y0+y,inner1]=b(SD)
+ for y in [1,2,3,5,6,7,8]:
+    wing[Y0+y,inner1]=air
+ for v in [-68,-49]:
+    flight(-32,v,south,0,4,2,'smooth_quartz',False)
+    flight(-32,v,south,4,9,2,'smooth_quartz',False)
+    for y in (0,4,9):
+        for j in (v-1,v+5):
+            for u in (-33,-30):
+                if not get(u,y+2,j):put(u,y+2,j,'light[level=15]')
  floors[lookup[339].id]=[0,6,11]
  # Level 0 at A and the publicly mapped lower level of the Law Library.
  for index in (362,570,462):
@@ -114,7 +130,7 @@ def classrooms(ix,level,rs):
  for j,r in enumerate(sorted(rs,key=lambda r:Polygon(r['ring']).area),1):
     # Coplanar teaching rooms share a partition. Do not consume a cell twice at every joint.
     occupied=taken.copy()
-    if ix in (352,361,362):
+    if ix in (336,352,361,362,570):
         for known,mask in masks.items():occupied[mask&~interior[known]]=0
     part=make_room_plan(eligible&support,x0,z0,r,occupied,guarded)
     centre=(cv2.erode(part.astype('u1'),kernel)>0)&(taken==0)
@@ -217,6 +233,15 @@ def classrooms(ix,level,rs):
         free.add((U-k*dx,W-k*dz))
     for q0 in range(min(gx),max(gx)+1) if horizontal else range(min(gz),max(gz)+1):
         free.add((q0,round(tz)) if horizontal else (round(tx),q0))
+    # Take the aisle around the columns and lift lobbies when they cut across the centre row.
+    if r['key']=='j235_407':
+        for aisle in (107,118):
+            for ww in range(min(gz),max(gz)+1):free.add((aisle-x0,ww))
+    if r['key']=='j358_6c300':
+        for aisle in (-184,-193):
+            for uu in range(min(gx),max(gx)+1):free.add((uu,aisle-z0))
+    if r['key']=='j335_402':
+        for ww in range(min(gz),max(gz)+1):free.add((-33-x0,ww))
     for a,c,fd in sidegates:
         sy,sz=dirs[fd]
         for k in (1,2,3):free.add((a-x0-sy*k,c-z0-sz*k))
@@ -226,17 +251,19 @@ def classrooms(ix,level,rs):
             u,v=u0+sgn*abs(dv),w0+sgn*abs(du)
             if mid[v,u] and (u,v) not in free and not get(x0+u,h+1,z0+v):
                 furni(x0+u,h+1,z0+v,'lectern',opp[d]);break
-    seats=0
+    seats=0;fitted=[]
+    shift=1 if r['key']in ('j352_4101','j352_4103','j352_4201')else 0
     for u,v in [(int(u),int(v))for v,u in zip(gz,gx)]:
         u2=u+du;v2=v+dv
         if config['tablet']:
             u2,v2=u,v
             if (u,v) in free or ((u-u0)*du+(v-w0)*dv)%2!=1:continue
-        elif not mid[v2,u2] or (u,v) in free or (u2,v2) in free or ((u if horizontal else v)-(min(gx) if horizontal else min(gz)))%(2 if r['cn'].endswith('S') else 3)!=(0 if r['cn'].endswith('S') else 1):continue
+        elif not mid[v2,u2] or (u,v) in free or (u2,v2) in free or ((u if horizontal else v)-(min(gx) if horizontal else min(gz))-shift)%(2 if r['cn'].endswith('S') else 3)!=(0 if r['cn'].endswith('S') else 1):continue
         if get(x0+u,h+1,z0+v) or get(x0+u2,h+1,z0+v2):continue
         if not config['tablet']:furni(x0+u,h+1,z0+v,'computer' if ix==268 and r['cn'] in ('5310','5312','5313','5314','5316') and (u+v)%3==0 else config['desk'],d)
         material='pearl' if ix==362 and config['chair']=='swivel' and seats%2 else config['chair']
         chair(x0+u2,h+1,z0+v2,opp[d],material)
+        fitted.append([x0+u2,z0+v2])
         if config['tablet'] and material=='graphite':
             xx,zz=x0+u2+.5-du*.215,z0+v2+.5-dv*.215
             post3(xx,h+1.743,zz,.47 if du else .69,.064,.47 if dv else .69,'smooth_quartz')
@@ -249,7 +276,7 @@ def classrooms(ix,level,rs):
                 for face0,(asx,asz) in dirs.items():
                     i=u+asx;k=v+asz
                     if mid[k,i] and (i,k)!=(U-dx,W-dz) and not get(x0+i,h+1,z0+k):
-                        chair(x0+i,h+1,z0+k,opp[face0],config['chair']);seats=1;break
+                        chair(x0+i,h+1,z0+k,opp[face0],config['chair']);fitted.append([x0+i,z0+k]);seats=1;break
                 break
     # Raise the back rows in stepped lecture rooms. Leave the main aisle and the door at grade.
     tiered=(ix in (358,333,346,371,468,465) or ix==462 and config['desk'] in ('maple','slatewood') or ix==362 and r['cn'][-2:]in ('16','17','18','14','15')and level>=1 or ix==235 and r['cn']=='407' or ix==570 and r['cn'] in ('B105','B110','B122'))
@@ -275,7 +302,7 @@ def classrooms(ix,level,rs):
     if get(int(math.floor(xx)),top-1,int(math.floor(zz)))==0:put(int(math.floor(xx)),top-1,int(math.floor(zz)),'light[level=15]')
     post3(xx,top-.155,zz,min(3.2,np.ptp(gx)+.43) if horizontal else .23,.10,min(3.2,np.ptp(gz)+.43) if not horizontal else .23,SL)
     title=refs[ix]+' '+mark if ix not in (333,346,371,468) else mark
-    placed.append(dict(r,id=lookup[ix].id,h=int(h),door=[x,z],out=face,inside=[x-dx,z-dz],outside=[x+dx,z+dz],title=title,area=int(mid.sum()),seats=seats,curtains=curtains,fit=config,front=[*rear,d],ceiling=top,raised=len(raised),sidegates=sidegates))
+    placed.append(dict(r,id=lookup[ix].id,h=int(h),door=[x,z],out=face,inside=[x-dx,z-dz],outside=[x+dx,z+dz],title=title,area=int(mid.sum()),seats=seats,curtains=curtains,fit=config,front=[*rear,d],ceiling=top,raised=len(raised),sidegates=sidegates,chairCells=fitted))
 def join():
  # Connect each room approach and lift hall to the main aisle on its own storey.
  # Existing stairs, windows, exterior walls and elevator shafts cannot be used as shortcuts.

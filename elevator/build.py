@@ -56,14 +56,14 @@ def build(mc):
         for path in classes.rglob("*.class"):
             z.write(path,path.relative_to(classes).as_posix())
     convert(named,output/"campus-mapped.jar","named","intermediary",libs+dependencies)
-    target = home.parent/"releases"/"Tsinghua-Lifts-1.1.0-fabric-1.21.1.jar"
+    target = home.parent/"releases"/"Tsinghua-Lifts-1.1.1-fabric-1.21.1.jar"
     target.parent.mkdir(exist_ok=True,parents=True)
     with zipfile.ZipFile(target,"w",compression=zipfile.ZIP_DEFLATED) as out:
         with zipfile.ZipFile(output/"campus-mapped.jar") as src:
             for entry in src.namelist():
                 if entry.endswith(".class"):
                     out.writestr(entry,src.read(entry))
-        for f in ("fabric.mod.json","shafts.tsv","shafts-v1.tsv"):
+        for f in ("fabric.mod.json","shafts.tsv","shafts-v1.tsv","shafts-v11.tsv"):
             out.write(home/"src/main/resources"/f,f)
         out.write(home.parent/"LICENSE","LICENSE")
     print("Lift mod:",target.name,target.stat().st_size,"bytes")
