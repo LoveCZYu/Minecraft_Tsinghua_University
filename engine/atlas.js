@@ -145,7 +145,7 @@ function drawMap(){
  if(labelOn){
     for(const p of visibleSites)if(p!==current&&keyNames.has(p.t))title(p,false);
     if(zoom>1.9)for(const p of visibleSites)if(p!==current&&!keyNames.has(p.t))title(p,false);
-    if(zoom>3.8)for(const p of places)if(!p.v&&visible(p)&&p!==current&&!p.hi&&(!p.lift||zoom>9)&&(!p.room||zoom>14))title(p,false);
+    if(zoom>3.8)for(const p of places)if(!p.v&&visible(p)&&p!==current&&!p.hi&&(!p.lift||zoom>9)&&(!(p.room||p.study)||zoom>14))title(p,false);
     if(zoom>4.5){
         for(let [name,x,z,a] of DB.roads){
             if(!visible({x,z}))continue;
@@ -163,7 +163,8 @@ function updateInfo(){
  $("district").textContent=current.a+"    /    "+String(scenes.indexOf(current)+1).padStart(2,'0')+" · "+scenes.length;
  $("spotName").textContent=current.t;$("classLabel").textContent=current.a+(current.inside?"":" · 周边");
  $("cardDesc").textContent=(current.h?'模型约 '+current.h+' 米高 · ':'')+coords(current);
- $("spotPhoto").hidden=!current.v&&!current.photo&&!current.room;
+ $("spotPhoto").hidden=!current.v&&!current.photo&&!current.room&&!current.study;
+ if(current.study)$("spotPhoto").src="previews/classrooms/"+current.study+".jpg";
  if(current.room)$("spotPhoto").src="previews/rooms/"+current.room+".jpg";
  if(current.photo)$("spotPhoto").src="previews/doors/"+current.photo+".jpg";
  if(current.bird)$("cardDesc").textContent+=" · 俯看，先开启飞行";
@@ -171,6 +172,7 @@ function updateInfo(){
  link.href=current.b?"catalog.html#b"+String(current.b).padStart(3,'0'):"routes.html#qz/"+current.room;
  link.textContent=current.b?"查看各入口与资料 →":"查看房间所在楼层与路线 →";
  if(current.v)$("spotPhoto").src="previews/routes/"+current.v+".jpg";
+ if(current.study){link.hidden=false;link.href="routes.html#"+current.sector+"/"+encodeURIComponent(current.code);link.textContent="查看教室路线与校方实景 →"}
  if(current.lift){link.hidden=false;link.href="lifts.html#"+current.lift;link.textContent=current.why+" · 电梯位置与楼层 →"}
  $("see").lastChild.nodeValue=current.v?"查看全景":"附近全景";
 }
@@ -223,7 +225,7 @@ function step(dir){
 }
 function copy(){
  const [x,y,z,yaw,pitch]=current.c;
- const cmd=current.lift?"/function qinghua:lift/"+current.lift:"/tp @s "+[x+.5,y,z+.5,yaw,pitch].join(" ");
+ const cmd=current.study?"/function qinghua:study/"+current.study:current.lift?"/function qinghua:lift/"+current.lift:"/tp @s "+[x+.5,y,z+.5,yaw,pitch].join(" ");
  const backup=()=>{
   const t=document.createElement("textarea");t.value=cmd;t.style.position="fixed";t.style.left="-10000px";
   scene.appendChild(t);t.focus();t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
@@ -237,13 +239,14 @@ function fillList(){
  const q=cleaned(query);
  const results=places.filter(p=>{
    if(query){
-     const text=[p.t,p.alias||"",p.a||""].join(" ");
+     const text=[p.t,p.alias||"",p.a||"",p.study?(p.a+p.code):""].join(" ");
      if(/^#\d+$/.test(query))return p.b===Number(query.slice(1));
      if(/^(LG|G)\d{3}C?$/i.test(query))return p.room===query.toUpperCase()||p.t===query.toUpperCase();
      return text.toLowerCase().includes(query.toLowerCase())||q&&cleaned(text).includes(q)
    }
    if(group==="buildings")return !!p.b;
    if(group==="rooms")return !!p.room;
+   if(group==="study")return !!p.study;
    if(group==="lifts")return !!p.lift;
    if(!p.v&&p.t==="未标名建筑")return false;
    return group==="all"||(!!p.v&&((group==="*"&&!p.air)||(group==="air"&&p.air)||group===p.a))
@@ -252,11 +255,11 @@ function fillList(){
  if(!results.length){const li=document.createElement("li");li.className="empty";li.textContent="没找到该地点，可换一个简称。";list.append(li);return}
  let last="";const frag=document.createDocumentFragment();
  for(const p of results){
-   const cat=p.v?p.a:p.lift?"电梯":p.room?"水磨园区房间":p.b?"建筑与构筑物":"园中景物";
+   const cat=p.v?p.a:p.lift?"电梯":p.study?p.a:p.room?"水磨园区房间":p.b?"建筑与构筑物":"园中景物";
    if(cat!==last){const h=document.createElement("li");h.className="group";h.textContent=cat;frag.append(h);last=cat}
    const li=document.createElement("li"),bt=document.createElement("button");
    bt.dataset.idx=places.indexOf(p);bt.className="row"+(p===current?" active":"");
-   if(p.v||p.photo||p.room){const img=new Image();img.loading="lazy";img.alt="";img.src=p.room?"previews/rooms/"+p.room+".jpg":p.v?"previews/routes/"+p.v+".jpg":"previews/doors/"+p.photo+".jpg";bt.append(img)}
+   if(p.v||p.photo||p.room||p.study){const img=new Image();img.loading="lazy";img.alt="";img.src=p.study?"previews/classrooms/"+p.study+".jpg":p.room?"previews/rooms/"+p.room+".jpg":p.v?"previews/routes/"+p.v+".jpg":"previews/doors/"+p.photo+".jpg";bt.append(img)}
    else{const pin=document.createElement("span");pin.className="dot";pin.innerHTML='<svg><use href="#place"/></svg>';bt.append(pin)}
    const a=document.createElement("div"),nm=document.createElement("b"),sm=document.createElement("small");
    nm.textContent=p.t;sm.textContent=(p.v?"360°   ·   ":p.a+"  ·  ")+"X "+p.x+"    Z "+p.z;
@@ -341,8 +344,8 @@ new ResizeObserver(resize).observe(scene);
 function start(){
  const code=location.hash.slice(1).split('/');
  const key=code[code.length-1];
- const first=places.find(p=>p.v===key||p.lift===key||p.room===key||(p.b&&"b"+String(p.b).padStart(3,'0')===key))||scenes.find(p=>p.v==="v140");
- if(first.b||first.room||first.lift){zoom=first.b?7:12;group=$("group").value=first.b?"buildings":first.lift?"lifts":"rooms";fillList()}
+ const first=places.find(p=>p.v===key||p.lift===key||p.room===key||p.study===key||(p.b&&"b"+String(p.b).padStart(3,'0')===key))||scenes.find(p=>p.v==="v140");
+ if(first.b||first.room||first.lift||first.study){zoom=first.b?7:12;group=$("group").value=first.b?"buildings":first.lift?"lifts":first.study?"study":"rooms";fillList()}
  pick(first,code[0]==="map"||!first.v?"map":"pano")
 }
 resize();fillList();start();window.addEventListener("hashchange",start);

@@ -107,5 +107,7 @@ for short,title,start,box,hs,choice,view,i in configs:
  else:
     land+=[['冰场',761,50,-710],['乒乓球',753,59,-710],['壁球',694,59,-719],['网球',751,70,-706],['大厅',754,64,-690]]
  data[short]=dict(name=title,start=start,box=box,hs={h+64:v for h,v in hs.items()},deflt=choice,scene=view,ix=i,labels=land,lifts=lifts,routes=targets,pano=pano)
+from class_layers import add as class_guide
+class_guide(data,grid,pack_route)
 print('Guide floor slices',sum(len(t['hs']) for t in data.values()),'routes',sum(len(t['routes']) for t in data.values()),'with lift',sum(1 for t in data.values() for q in t['routes'].values() if q['l']))
 Path('work/ways.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')

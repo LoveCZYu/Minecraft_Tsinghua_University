@@ -103,7 +103,7 @@ title @s times 6 65 15
 title @s subtitle {"text":"从二校门出发，右键导览书选择地点","color":"white"}
 title @s title {"text":"清 华 园","color":"light_purple"}''')
  pages=[['',{'text':'清华园  ·  导览\n\n','color':'dark_purple','bold':True},button('西馆内院门  ','/function qinghua:west'),button('北馆\n\n','/function qinghua:north'),button('求真书院  ','/function qinghua:qz'),button('厚德斋\n\n','/function qinghua:houde'),button('澜园  ','/function qinghua:lan'),button('北体冰场\n\n','/function qinghua:rink'),button('领取水磨房号簿\n\n','/function qinghua:rooms'),button('二校门','/function qinghua:home')]]
- pages.append(['',{'text':'园内导航\n\n','color':'dark_purple','bold':True},'点击蓝色文字传送。\n\n',button('领取电梯目录\n\n','/function qinghua:lifts'),button('领取附近详图\n\n','/function qinghua:localmap'),button('领取全园图\n\n','/function qinghua:overview'),'双击空格切换飞行。'])
+ pages.append(['',{'text':'园内导航\n\n','color':'dark_purple','bold':True},button('领取教室簿\n\n','/function qinghua:classrooms'),button('领取电梯目录\n\n','/function qinghua:lifts'),button('领取附近详图\n\n','/function qinghua:localmap'),button('领取全园图\n\n','/function qinghua:overview'),'双击空格切换飞行。'])
  for num,(title,pts) in enumerate(res):pages.append(page(str(num+1).zfill(2)+'  '+title,pts))
  pages.append(['',{'text':'校园时光\n\n','bold':True,'color':'dark_purple'},button('晨光  ','/time set 800'),button('正午\n\n','/time set 6000'),button('夕照  ','/time set 11500'),button('夜色\n\n','/time set 14500'),button('日夜交替\n\n','/gamerule doDaylightCycle true'),button('固定时间\n\n','/gamerule doDaylightCycle false'),button('返回西馆','/function qinghua:west')])
  pages.append(['',{'text':'资料说明\n\n','color':'dark_purple','bold':True},'© OpenStreetMap\ncontributors · ODbL\nGBA · Meta / WRI\n清华大学图书馆\n求真书院学生指引\n\n楼高、室内与门位\n含推估，仅供游戏。'])
@@ -131,12 +131,14 @@ give @s minecraft:compass[minecraft:lodestone_tracker={target:{dimension:"minecr
     line=['',{'text':'电梯 · 选择楼层   ','color':'gold'}]
     for h in hs:
         if p[v[h+15,z+1472,x+896]]!='gold_block':continue
-        label='LG' if x<-590 and h==-12 else 'G' if (x<-590 and h==-6) or (x==-2 and h==-5) else 'B2' if h==-14 else 'B1' if h<0 else 'F'+str(hs.index(h)-hs.index(0)+1)
+        label='LG1' if x in (354,385,417) and h==-5 else 'F0' if x==509 and h==-5 else 'LG' if x<-590 and h==-12 else 'G' if (x<-590 and h==-6) or (x==-2 and h==-5) else 'B2' if h==-14 else 'B1' if h<0 else 'F'+str(hs.index(h)-hs.index(0)+1)
         line.append(button('['+label+']  ',f'/tp @s {x+.5} {h+64} {z+.5} {dirs[face]} 0'))
     cmd=f'execute if entity @s[x={x},y={min(hs)+63},z={z},dx=0,dy={max(hs)-min(hs)+3},dz=0] run tellraw @s '
     calls.append(cmd+sjson(line))
  writefile(fn/'call.mcfunction','\n'.join(calls))
  from lift_register import make as liftbook
  liftbook(path,meta,v)
+ from class_visit import integrate
+ integrate(fn)
  maps(path,meta,v)
  print('Guide stops',sum(len(v) for k,v in res),'rooms',len(rooms),'lifts',len(done),'pages',len(pages),len(roompages))

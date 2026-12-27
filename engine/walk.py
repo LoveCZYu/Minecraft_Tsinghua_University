@@ -19,6 +19,9 @@ def codes(palette):
         for k,d in enumerate(cardinals):
             if ('facing='+d) in s:stair[i]=k+1
     floor[i]=not passable[i] and not (a=='water' or a.endswith(('_wall','_pane','_fence','_leaves','_door','_bars','_gate')) or a in ('lantern','chain','iron_bars','cobweb') or a.endswith('_stairs') and stair[i]==0 or a.startswith('potted_'))
+    if a.startswith(('mcwfurnitures:','another_furniture:')):
+        # No routes over the tops of desks. Curtains at the wall count as occupied conservatively.
+        floor[i]=False
  return floor,passable,door,stair
 class Field:
  def __init__(self,v,palette,box,ymin=-14,ymax=23,lifts=(),stairs_allowed=True):

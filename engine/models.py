@@ -134,7 +134,7 @@ def create():
  for k,t in [('spruce','oak_log'),('mangrove','spruce_log'),('jungle','dark_oak_log'),('birch','birch_log')]:twig(k,t)
  slope('mossy_cobblestone_stairs','minecraft:block/moss_block')
  slope('mossy_stone_brick_stairs','minecraft:block/stone_bricks')
- for block,name,col in [('polished_blackstone_brick_stairs','claytiles',[93,99,111]),('red_nether_brick_stairs','bricktiles',[173,78,59]),('blackstone_stairs','bluetiles',[105,131,158]),('polished_deepslate_stairs','greentiles',[72,166,142]),('mud_brick_stairs','greyclay',[151,144,134])]:
+ for block,name,col in [('polished_blackstone_brick_stairs','claytiles',[93,99,111]),('red_nether_brick_stairs','bricktiles',[173,78,59]),('blackstone_stairs','bluetiles',[105,131,158]),('mud_brick_stairs','greyclay',[151,144,134])]:
     tiletex(name,col,44);slope(block,'qinghua:block/'+name,False)
  with zipfile.ZipFile(out/'resources.zip','w',compression=zipfile.ZIP_DEFLATED) as file:
     for k,v in dst.items():file.writestr(k,v)

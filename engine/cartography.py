@@ -87,6 +87,8 @@ def scalepts():
     title,x,y,z,yaw,pitch=loc
     area0='LG 教学区' if code.startswith('LG') else 'G 层公共空间' if code in ('G331C','G347','G318','G278','G196','G197') else '厚德斋'
     sites.append(dict(t=code+' · '+(LG_NAMES[code][0] if code in LG_NAMES else area0),x=x,z=z,c=loc[1:],room=code,a='求真书院 · 水磨园区',alias='房间 课室 研讨 水磨 求真书院 '+area0+' '+' '.join(LG_NAMES.get(code,[])),inside=True))
+ from class_layers import atlas as class_atlas
+ class_atlas(sites)
  names1={'v010':'逸夫馆 西馆内侧的门 西馆内侧门 图书馆西馆 西馆东门 西馆内院门','v020':'图书馆北馆 李文正馆','v023':'图书馆北馆 李文正馆','v030':'澜园 照澜院 兰园 教工餐厅','v090':'北体 北体育馆 冰球场'}
  for loc in sites:
     if 'v' in loc:loc['alias']=loc['a']+' '+names1.get(loc['v'],'')+(' 水磨 求真书院' if loc['a'].startswith(('课室','水磨')) else '')

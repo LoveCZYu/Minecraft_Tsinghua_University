@@ -1,0 +1,27 @@
+﻿地点,椅子X,椅子Y,椅子Z,面向,模组方块,就坐X,就坐Y,就坐Z,就坐状态,起身X,起身Y,起身Z,起身状态
+六教 6A101,459,64,-150,east,mcwfurnitures:oak_modern_chair,459.50,64.00,-149.50,riding,458.50,64.00,-149.50,free
+六教 6A001,460,59,-148,north,mcwfurnitures:birch_modern_chair,460.50,59.00,-147.50,riding,459.50,59.00,-147.50,free
+六教 6C101,447,64,-198,east,mcwfurnitures:warped_modern_chair,447.50,64.00,-197.50,riding,446.50,64.00,-197.50,free
+新水利馆 407,111,76,-302,north,mcwfurnitures:mangrove_modern_chair,111.50,76.00,-301.50,riding,112.50,76.00,-301.50,free
+清华学堂 107,81,64,-142,east,mcwfurnitures:stripped_dark_oak_modern_chair,81.50,64.00,-141.50,riding,80.50,64.00,-141.50,free
+三教 3102,390,64,-221,north,mcwfurnitures:spruce_modern_chair,390.50,64.00,-220.50,riding,389.50,64.00,-220.50,free
+四教 4402研,283,77,-149,north,mcwfurnitures:jungle_modern_chair,283.50,77.00,-148.50,riding,282.50,77.00,-148.50,free
+建华楼 A206,356,68,155,west,mcwfurnitures:cherry_modern_chair,356.50,68.00,155.50,riding,357.50,68.00,155.50,free
+法律图书馆 B107,398,59,202,south,mcwfurnitures:stripped_warped_modern_chair,398.50,59.00,202.50,riding,399.50,59.00,202.50,free
+一教 104,-27,64,-37,east,mcwfurnitures:crimson_modern_chair,-26.50,64.00,-36.50,riding,-27.50,64.00,-36.50,free
+六教 6B103,485,64,-223,west,mcwfurnitures:oak_modern_chair,485.50,64.00,-222.50,riding,486.50,64.00,-222.50,free
+自强科技楼 5 号楼 5313,948,73,-314,west,mcwfurnitures:cherry_modern_chair,948.50,73.00,-313.50,riding,949.50,73.00,-313.50,free
+自强科技楼 5 号楼 5405,935,77,-325,north,mcwfurnitures:stripped_crimson_modern_chair,935.50,77.00,-324.50,riding,934.50,77.00,-324.50,free
+舜德楼 101,511,64,175,north,mcwfurnitures:warped_modern_chair,511.50,64.00,175.50,riding,510.50,64.00,176.50,free
+东阶,799,64,-55,east,mcwfurnitures:mangrove_modern_chair,799.50,64.00,-54.50,riding,798.50,64.00,-54.50,free
+西阶,-36,64,-253,east,mcwfurnitures:cherry_modern_chair,-35.50,64.00,-252.50,riding,-36.50,64.00,-252.50,free
+建筑馆报告厅,811,64,166,north,mcwfurnitures:crimson_modern_chair,811.50,64.00,166.50,riding,810.50,64.00,166.50,free
+旧经管报告厅,221,64,-108,east,mcwfurnitures:crimson_modern_chair,221.50,64.00,-107.50,riding,220.50,64.00,-107.50,free
+逸夫馆,-31,64,-421,north,mcwfurnitures:birch_chair,-30.50,64.00,-420.50,riding,-31.50,64.00,-420.50,free
+李文正馆,-37,64,-513,east,mcwfurnitures:birch_chair,-36.50,64.00,-512.50,riding,-37.50,64.00,-512.50,free
+澜园二层,48,69,281,north,another_furniture:birch_chair,48.50,68.75,281.50,riding,48.50,69.00,282.50,free
+澜园三层,40,74,281,north,another_furniture:crimson_chair,40.50,73.75,281.50,riding,40.50,74.00,282.50,free
+紫荆学生公寓14号楼,361,111,-1290,north,mcwfurnitures:birch_chair,361.50,111.00,-1289.50,riding,360.50,111.00,-1289.50,free
+求真书院水磨 LG,-652,52,-395,south,mcwfurnitures:dark_oak_modern_chair,-651.50,52.00,-394.50,riding,-652.50,52.00,-394.50,free
+求真书院水磨 G,-638,58,-295,north,mcwfurnitures:birch_chair,-637.50,58.00,-294.50,riding,-638.50,58.00,-294.50,free
+凯风楼,423,64,-354,north,mcwfurnitures:dark_oak_modern_chair,423.50,64.00,-353.50,riding,422.50,64.00,-353.50,free

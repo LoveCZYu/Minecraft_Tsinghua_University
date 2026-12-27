@@ -62,8 +62,20 @@
 <div class="chapters" id="chapters"></div></div>
 <div class="detailfoot"><span data-en="Footage from Minecraft Java Edition with Complementary Unbound.">实机画面　·　Java 版与 Complementary Unbound 光影</span><a href="media/shotlist.json" target="_blank" data-en="Film shot list ↗">镜头来源 ↗</a></div></div></section>
 
+<section id="classes"><div class="wrap feature">
+<div class="heading"><div><span class="kicker">03　/　CLASSROOMS</span><h2 data-en="Take a seat at Tsinghua">在清华上一堂课</h2></div><a class="textlink" href="tour/routes.html#t362/6A001"><span data-en="Explore 364 teaching spaces">查找 364 处教室和讲堂</span><svg><use href="#arrow"/></svg></a></div>
+<div class="courseGrid">
+<div><figure class="samplePhoto"><img id="lecture" width="1440" height="810" src="media/seat-j362_6a001.webp" alt="六教 6A001" loading="lazy"><button type="button" id="pose" aria-pressed="false">坐下来看看</button></figure>
+<div id="sampleList" aria-label="Classrooms"></div></div>
+<article class="classNote"><div><small id="courseNumber"></small><h3 id="roomName"></h3><p id="lookFor"></p></div>
+<div><div class="courseActions"><a id="goRoom" class="textlink" href="tour/routes.html#t362/6A001"><span data-en="Floor plan & route">楼层与走法</span><svg><use href="#arrow"/></svg></a><a class="textlink" id="goVR" href="https://vr.tsinghua.edu.cn/jsdl1.jhtml" target="_blank" rel="noreferrer"><span data-en="University panorama">校方实景</span><svg><use href="#external"/></svg></a></div>
+<button class="btn solid" id="copyRoom"><svg><use href="#copy"/></svg><span data-en="Copy classroom command">复制教室传送命令</span></button></div>
+</article></div>
+<p class="courseCaption" data-en="Captured in the Furniture world. Right-click a chair with an empty hand to sit, then press Shift to stand up. The guide links each of the 364 spaces to its university panorama. Room geometry and furniture placement are approximate.">画面来自家具版存档。空手右键点椅子坐下，按 Shift 起身。364 处教学空间均附校方全景链接，房间尺寸、门位和桌椅布置为近似复原。</p>
+</div></section>
+
 <section id="survey" class="wrap feature">
-<div class="heading"><div><span class="kicker">03　/　GEOMETRY &amp; SOURCES</span><h2 data-en="How close is the model?">每格一米，哪里还有偏差？</h2></div><a class="textlink" href="tour/catalog.html#b230"><span data-en="All 796 records">查看全部 796 条记录</span><svg><use href="#arrow"/></svg></a></div>
+<div class="heading"><div><span class="kicker">04　/　GEOMETRY &amp; SOURCES</span><h2 data-en="How close is the model?">每格一米，哪里还有偏差？</h2></div><a class="textlink" href="tour/catalog.html#b230"><span data-en="All 796 records">查看全部 796 条记录</span><svg><use href="#arrow"/></svg></a></div>
 <div class="compare">
 <div class="study">
 <p data-en="The horizontal scale is one block per metre. To check the exported world, we read back its blocks and compared the footprint of each structure with the map used for construction. Drag the divider to compare the two.">模型用二校门作原点，横向一格代表一米。导出后重新读取方块，把屋顶和结构的投影与建模底图逐栋叠合。拖动分界线，可以看出屋檐、连廊和台阶带来的差异。</p>
@@ -75,14 +87,19 @@
 <div id="divider"><span>↔</span></div><input id="range" type="range" value="54" min="0" max="100" aria-label="Compare building footprints"></div>
 <figcaption><span data-en="World projection">存档投影</span><a href="tour/catalog.html#b230" id="seeRecord">逸夫馆 ↗</a><span data-en="OSM outline">地图轮廓</span></figcaption></figure>
 </div>
-<div class="verification"><p data-en="The catalogue records 1,473 entrance points, including multiple samples for wide doorways. Of these, 1,412 have estimated positions. Only 13 of the 132 lift locations follow a plan or directions, three more are in buildings with documented lifts, and the other 116 serve gameplay.">全图登记 1,473 个入口点，同一组宽门可能有多个点。1,412 个点的具体位置含推定。游戏中的 132 处电梯里，13 处有图示或文字指路，另有 3 处只能确认楼内有电梯，116 处为方便游览而增设。</p><a href="tour/资料来源.txt" class="textlink" target="_blank" data-en="Read source notes ↗">阅读资料说明 ↗</a></div>
+<div class="verification"><p data-en="The catalogue records 1,473 entrance points, including multiple samples for wide doorways. Of these, 1,412 have estimated positions. 22 of the 135 lift locations follow a plan or directions, three more are in buildings with documented lifts, and the other 110 serve gameplay.">全图登记 1,473 个入口点，同一组宽门可能有多个点。1,412 个点的具体位置含推定。游戏中的 135 处电梯里，22 处有图示或文字指路，另有 3 处只能确认楼内有电梯，110 处为方便游览而增设。</p><a href="tour/资料来源.txt" class="textlink" target="_blank" data-en="Read source notes ↗">阅读资料说明 ↗</a></div>
 </section>
 <section id="get"><div class="wrap feature">
-<div class="heading"><div><span class="kicker">04　/　DOWNLOADS</span><h2 data-en="Start at the Old Gate">从二校门出发</h2></div><a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest" class="textlink" target="_blank" rel="noopener"><span data-en="GitHub Releases">GitHub 发行页</span><svg><use href="#external"/></svg></a></div>
-<div class="downloads"><div class="how"><h3>Java Edition 1.21.1</h3><ol><li data-en="Extract the world and put its Tsinghua folder in your instance’s saves folder. Leave resources.zip intact.">解压存档，把里面的 Tsinghua 文件夹放进游戏实例的 saves 目录。保留文件夹内的 resources.zip。</li><li data-en="Open Singleplayer and select 清华园 · Tsinghua University. Right-click the guidebook to travel.">进入单人游戏，选择「清华园 · Tsinghua University」。右键打开导览书即可选择地点。</li><li data-en="For moving lifts, add the optional mod and Fabric API. Vanilla players can select floors in chat.">想坐电梯，可选装升降模组与 Fabric API。原版玩家可以按 T 点选楼层传送。</li></ol><a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/blob/main/PLAY.md" class="textlink" target="_blank" data-en="Setup and commands ↗">安装说明和常用命令 ↗</a></div>
+<div class="heading"><div><span class="kicker">05　/　DOWNLOADS</span><h2 data-en="Start at the Old Gate">从二校门出发</h2></div><a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest" class="textlink" target="_blank" rel="noopener"><span data-en="GitHub Releases">GitHub 发行页</span><svg><use href="#external"/></svg></a></div>
+<div class="downloads"><div class="how"><h3>Java Edition 1.21.1</h3><ol><li data-en="Pick Standard for vanilla play or Furniture for interactive seating and curtains. Extract the world folder into saves. Leave resources.zip intact.">普通版可直接用原版游玩，家具版支持坐下和开合窗帘。把解压出的世界文件夹放进 saves，保留 resources.zip。</li>
+<li data-en="Before opening Furniture, install Fabric for 1.21.1, Fabric API and both furniture mods below. Opening it without the mods can permanently remove furnishings.">家具版须先装 Fabric 1.21.1、Fabric API 和下方两款家具模组。缺少模组时打开存档可能导致家具丢失。</li>
+<li data-en="Right-click the guidebook. Select the classroom directory or run /function qinghua:classrooms. Add Tsinghua Lifts for moving cabins in either world.">右键导览书领取教室簿，或输入 /function qinghua:classrooms。两个存档都可选装清华园电梯。</li></ol>
+<div id="mods"><a target="_blank" rel="noreferrer" href="https://modrinth.com/mod/fabric-api/versions?g=1.21.1">Fabric API ↗</a><a target="_blank" rel="noreferrer" href="https://modrinth.com/version/8xUs6Teu">Another Furniture 4.0.2 ↗</a><a target="_blank" rel="noreferrer" href="https://modrinth.com/version/x2pXgG0s">Macaw’s Furniture 3.4.1 ↗</a></div>
+<a href="https://github.com/LoveCZYu/Minecraft_Tsinghua_University/blob/main/PLAY.md" class="textlink" target="_blank" data-en="Setup and commands ↗">安装说明和常用命令 ↗</a></div>
 <div id="files">
-<a data-file="Tsinghua-University-Java-1.21.1.zip"><div><b data-en="Playable world">清华园游戏存档</b><small>JAVA 1.21.1　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
-<a data-file="Tsinghua-Lifts-1.0.0-fabric-1.21.1.jar"><div><b data-en="Optional lift mod">清华园电梯模组</b><small>FABRIC　/　JAR</small></div><svg><use href="#dl"/></svg></a>
+<a data-file="Tsinghua-University-Furniture-1.21.1.zip"><div><b data-en="Furniture world">清华园 · 家具漫游</b><small>FABRIC 1.21.1　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
+<a data-file="Tsinghua-University-Java-1.21.1.zip"><div><b data-en="Standard world">清华园 · 普通存档</b><small>JAVA 1.21.1　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
+<a data-file="Tsinghua-Lifts-1.1.0-fabric-1.21.1.jar"><div><b data-en="Optional lift mod">清华园电梯模组</b><small>FABRIC　/　JAR</small></div><svg><use href="#dl"/></svg></a>
 <a data-file="Tsinghua-Offline-Guide.zip"><div><b data-en="Full offline guide">离线全景与逐栋资料</b><small>164 PANORAMAS　/　ZIP</small></div><svg><use href="#dl"/></svg></a>
 <a data-file="Tsinghua-University-Film-1080p.mp4"><div><b data-en="Campus film">清华园宣传片</b><small>1080P　/　MP4　/　01:20</small></div><svg><use href="#dl"/></svg></a>
 </div></div></div></section>

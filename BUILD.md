@@ -27,6 +27,18 @@ python -m venv .venv
 
 `read` 重新读取保存后的区块，计算开口、分层连通、可通行路线及投影差异。生成的 CSV 位于 `audit`。修改建筑后需同时更新楼层、传送点和轿厢目录。
 
+## 家具存档
+
+完成上面的普通存档与路线导出后执行下列命令。
+
+```powershell
+python build_campus.py furniture furniture_zip
+```
+
+`furniture` 将书桌、座椅等预留位置转换成两款模组的方块标识，为教学空间写入自制外观。结果在 `work/Furnished`，打包后解压出的目录名是 `Tsinghua_Furniture`。为复查实际保存的路线，转换后再次读取家具世界。两款模组的 JAR 仅在进入游戏时需要。保留约 6 GB 可用空间放置体素数组，制作全景和视频需要更多空间。
+
+`data/classrooms.json` 保存房间编号、拟合的方格范围和公开全景编号，`data/class_sources.json` 与 `data/campus_sources.json` 保存校方链接。路线上未能确认的现实位置在导览中有说明。游戏实坐和实乘的 CSV 来自实机取景，生成世界不会自动产生游玩记录。
+
 ## 电梯
 
 用 Fabric Loader 在 Java 1.21.1 上加载过至少一次 Fabric API，确保本地实例已有 `.fabric/remappedJars` 和 `.fabric/processedMods`。第一个参数是包含该目录和 `libraries` 的游戏实例。使用 Java 21，确认 `java` 与 `javac` 都在路径中。
@@ -62,3 +74,5 @@ The Fabric build needs Java 21 and an existing Fabric 1.21.1 installation launch
 For the atlas, install MSYS2 UCRT64 GCC with OpenMP, make the indicated Windows fonts available and run `python build_campus.py guide`. Run `python engine/publish_tour.py web` or `python engine/publish_tour.py offline` to package it. The site is a static tree rooted at `docs/`. No application server or API key is required.
 
 FFmpeg with H.264/AAC support is needed for video editing. The renderer can produce the 24 camera moves independently. The released film includes separately captured in-game footage and an original soundtrack. Local raw footage and editing intermediates are excluded from the repository. See [credits](CREDITS.md).
+
+After `world read`, run `python build_campus.py furniture furniture_zip` for the Fabric world. The build only writes identifiers and original campus geometry. Install both furniture mods at play time. See [PLAY.md](PLAY.md) for the versions. The in-game seating and lift observations are separate from the build.

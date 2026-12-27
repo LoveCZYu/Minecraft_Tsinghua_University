@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
 const here='https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/';
 for(const e of all('[data-file]')){
- const n=e.dataset.file,local=n.endsWith('.jar')||n.startsWith('Tsinghua-University-Java-');
+ const n=e.dataset.file,local=n.endsWith('.jar')||n.startsWith('Tsinghua-University-Java-')||n.startsWith('Tsinghua-University-Furniture-');
  e.href=local?(location.protocol==='file:'?'https://loveczyu.github.io/Minecraft_Tsinghua_University/download/':'download/')+n:here+n;
  if(local)e.download=n;
 }
@@ -129,7 +129,28 @@ function shape(i){
  text($('iou'),o.iou+'%');text($('shift'),o.gap.toFixed(2)+' m');$('seeRecord').href='tour/catalog.html#b'+id;text($('seeRecord'),tr(cn,en)+' ↗');
  split()
 }
+const lectureSet=[["j362_6a001", "6A001", "六教 A 区 · 6A001", "Building 6 · 6A001", "走下零层，橙白两色的座椅各带一块写字板。试着从后排看向前方的屏幕，再到窗边拉开蓝色布帘。", "On level 0, orange and white chairs have individual writing tablets. Look towards the screen, then go to the window and draw back the blue curtains.", "tour/routes.html#t362/6A001", "https://vr.tsinghua.edu.cn/xnsy/1744600312867902/index.html#node97"], ["j358_6c101", "6C101", "六教 C 区 · 6C101", "Building 6 · 6C101", "蓝色软座朝向整面绿板。后排抬高了一格，沿中间过道走到前排，可以换个角度看讲台。", "Rows of blue upholstered chairs face a green board. The rear seats are raised by one block. Walk down the centre aisle for a closer view of the lectern.", "tour/routes.html#t358/6C101", "https://vr.tsinghua.edu.cn/xnsy/1758168651429905/index.html#node104"], ["j235_407", "407", "新水利馆 · 407", "New Hydraulic Engineering Hall · 407", "穿过木色墙面之间的过道，红色座位向讲台一排排展开。这间报告厅和同楼的普通教室用的是两套家具。", "Red seats line the aisles of this wood-panelled lecture hall. The furniture differs from the blue chairs and pale desks in the smaller rooms downstairs.", "tour/routes.html#t235/407", "https://vr.tsinghua.edu.cn/xnsy/1756732617647349/index.html#node65"], ["j268_5313", "5313", "自强科技楼 · 5313", "Ziqiang Building 5 · 5313", "教室里布置了电脑、投影设备和分格绿板。出门可以去三层中庭看紫色飘带。房间在楼层内的位置按游戏空间估排。", "Find the computer desks, projector and sliding boards. Outside, a purple ribbon hangs above the third-floor atrium. This room’s position on the floor is approximate.", "tour/routes.html#t268/5313", "https://vr.tsinghua.edu.cn/xnsy/1756965240310738/index.html#node25"], ["j354_3102", "3102", "三教三段 · 3102", "Building 3, Section 3 · 3102", "深色座椅配浅色写字板，迎面是一块大屏。再往楼上走，教室里的墙面会从蓝色换成紫色、绿色。", "Dark seats and writing tablets face a large screen. The accent walls change from blue to purple and green as you move up the building.", "tour/routes.html#t354/3102", "https://vr.tsinghua.edu.cn/xnsy/1757053578226922/index.html#node7"], ["j570_b107", "B107", "法律图书馆 · B107", "Law Library · B107", "到地下一层，试试带写字板的蓝绿色座椅。隔壁区域还可以找到木质阶梯座席和白色投影幕。", "Downstairs, blue-green seats have individual writing tablets. Other rooms on this level have tiered wooden desks facing white projection screens.", "tour/routes.html#t570/B107", "https://vr.tsinghua.edu.cn/xnsy/1756729963959210/index.html#node7"]];
+let roomIndex=0, seated=false;
+function chooseRoom(index,change=false){
+ if(change)seated=false;
+ roomIndex=index;
+ const [key,no,cn,en,desc,eng,route,vr]=lectureSet[index];
+ mask($('sampleList'),index);
+ text($('courseNumber'),pad(index+1)+'   /   06');
+ text($('roomName'),tr(cn,en));text($('lookFor'),tr(desc,eng));
+ $('goRoom').href=route;$('goVR').href=vr;
+ $('lecture').src='media/seat-'+key+(seated?'-sit':'')+'.webp';$('lecture').alt=tr(cn,en);
+ text($('pose'),seated?tr('看教室全貌','Room view'):tr('坐下来看看','View from a seat'));
+ $('pose').setAttribute('aria-pressed',String(seated));
+ $('copyRoom').onclick=()=>copyValue('/function qinghua:study/'+key)
+}
+for(const [i,[key,no,cn,en]]of lectureSet.entries()){
+ const b=button($('sampleList'),no,()=>chooseRoom(i,true)),im=new Image();im.loading='lazy';im.src='media/seat-'+key+'-thumb.webp';im.alt='';b.prepend(im);b.title=cn+' / '+en
+}
+$('pose').onclick=()=>{seated=!seated;chooseRoom(roomIndex)};
+
 function translate(){
+ chooseRoom(roomIndex);
  document.documentElement.lang=english?'en':'zh-CN';text($('lang'),english?'中文':'EN');$('lang').setAttribute('aria-label',tr('Switch to English','切换中文'));
  for(let [n,z,e] of translations)n.textContent=tr(z,e);
  locate();explain();renderControl();$('which').replaceChildren();

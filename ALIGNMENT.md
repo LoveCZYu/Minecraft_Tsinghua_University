@@ -44,11 +44,22 @@
 - 交叉参照校方校园图、公开卫星影像与地图点位。另参考 [ZhangyiLiu03 的清华园地图](https://github.com/ZhangyiLiu03/Tsinghua-Minecraft) 中的地点名称。按去括号、楼名简称等规则，290 个名称能直接匹配。作者地图中的 739 个不同传送位置包含楼前视角。未以传送点替代建筑中心，也未把双方共同使用的 OSM 数据当作独立的实测证据。
 - [IvanZhang22 的三维校园](https://github.com/IvanZhang22/tsinghua-campus-3d) 明确区分官方示意图、历史轮廓与估计高度。2014 年的 [Tsinghua-Coordinates](https://github.com/lizy14/Tsinghua-Coordinates) 只用于历史对照。两份项目均未直接导入本地图。清华另有[校园实景数字三维模型捐赠报道](https://www.tsinghua.edu.cn/info/1731/70952.htm)，未取得该模型。
 - 1,473 个已登记入口点中，1,449 个对应门扇，24 个是敞口。按可开启的门处理，检查门口、门内和门外紧邻一格的落脚面和两格净高。61 个入口参考图文或地图，1,412 个入口的具体位置含推定。同一个宽门可能有多个登记点。
-- 411 处普通多层轮廓共 2,034 个模型楼层进行了连通检查。专项建筑另按区域计算 177 条步行路线。全图 132 个电梯位置、830 个停层检查了出梯后的同层可走区域。在 Fabric 客户端分别乘坐 132 处电梯，每处选定一个非首层目的地。记录选层界面、途中载具状态、实际到站高度和下客状态，详见[实乘表](docs/tour/audit/基础版电梯实乘.csv)。没有对 830 个停层的所有起终组合进行实机试乘。
+- 411 处普通多层轮廓共 2,038 个模型楼层进行了连通检查。分层导览给出 541 个步行目的地，其中 364 处为教学空间。全图 135 个电梯位置、854 个停层检查了出梯后的同层可走区域。在 Fabric 客户端分别乘坐 135 处电梯，每处选定一个非首层目的地。记录选层界面、途中载具状态、实际到站高度和下客状态，详见[实乘表](docs/tour/audit/电梯实乘.csv)。没有对 854 个停层的所有起终组合进行实机试乘。
 - 468 条题字记录包括楼名、楼号、商户牌和施工围挡。独立渲染器逐字采样，从不同视角检查遮挡。字形、颜色、材料与安装位置仍含推估。没有名称的建筑不随意补造题名。
+
+## 教室、家具和室内路线
+
+1. 清华[教室导览](https://vr.tsinghua.edu.cn/jsdl1.jhtml)中的 23 项公开浏览页覆盖 22 个楼馆或分区，三教一段和二段在本项目中合并展示。共收录 364 处教学空间。多数房间按示意图和室内实景拟合，舜德楼及自强科技楼 5 号楼的 31 间只有楼层与房间实景作为主要依据。东阶和西阶的内门按实景和空间估排。
+2. 透视图会变形。游戏内的墙、门、课桌按方格摆放，座位容量不能由模型反推。阶梯教室用抬高的后排表示高差。非教学区和未取得图像的楼层仍含按用途布置的空间。楼内图以普通版存档重绘，家具版的部分桌椅及窗帘可交互。
+3. 两份世界都从导出的区域文件读取。门扇按可打开处理，桌椅顶面不作为通路。364 处均有步行路径。69 处与楼门同层，271 处另有不走楼梯的电梯路径，24 处仅算出楼梯路径。4 个讲堂另设的开口也能从楼门到达。路径仅供游戏内游览。
+4. 家具版包含 121,803 个椅子方块、19 个凳子、110,644 个桌子方块和 909 组两格高的窗帘。数量由导出的存档回读，包含外围和示意房间。装有光影的独立实例实坐了 26 处座位，覆盖 15 种方块。记录了右键就坐和潜行起身后的状态，也操作了六教的蓝帘。其余座位未逐个试坐。
+
+[教学空间与实景](docs/tour/audit/教室与实景.csv) · [家具版可走路线](docs/tour/audit/家具版教室路线.csv) · [家具分布](docs/tour/audit/家具布置.csv) · [存档方块数](docs/tour/audit/模组方块.csv) · [座位实机记录](docs/tour/audit/座椅实坐.csv)
 
 ## English summary
 
 The grid is centred at the Old Gate. One horizontal cell spans one metre. We compare a projection of the saved structures with source polygons, using a local azimuthal equidistant projection rotated by about 2.4°. Intersection over union measures the overlapping area divided by the combined area. The central campus median is 91.1% across 645 regular footprints. The Shuimo median is 89.0% across 11 footprints. The method includes roof overhangs and can group adjoining structures incorrectly.
 
 Nine cases above still warrant particular attention. A further 307 have local differences, 444 are close to their reference outlines, 32 are open or overlapping structures, and four are marked as construction areas. These figures describe agreement with the input map. They do not establish ground accuracy or completeness. Entrance clearance and walk routes are checked against game geometry. Most fine detail remains estimated. See [attribution and limits](CREDITS.md).
+
+Both exports were read back from the region files. There are 364 classroom walks, including 271 with a lift alternative, 69 on the entry floor and 24 for which only a stair route was found. These are game routes. The 26 in-game seating trials cover 15 chair block types. Real classroom capacities and the location of every lift are unknown.

@@ -2,12 +2,14 @@
 main{grid-template-columns:clamp(285px,22vw,354px) minmax(0,1fr)}.pane{display:grid;grid-template-rows:auto minmax(300px,1fr) auto;gap:15px;padding:20px}.mapbody{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,21vw,336px);min-height:0}.trip{padding:18px;overflow:auto;position:relative;scrollbar-width:thin;border-left:1px solid var(--mut);background:var(--paper)}.trip h3{font-size:16px;margin:16px 0 12px}.trip p{margin-top:12px}.trip .preview{position:relative;display:block;overflow:hidden;border-radius:8px}.preview img{width:100%;display:block;object-fit:cover;aspect-ratio:1.92/1}.preview span{position:absolute;bottom:0;left:0;right:0;padding:17px 11px 8px;color:white;background:linear-gradient(transparent,#171621b0);font-size:13px}.keys{position:absolute;top:13px;left:13px;display:flex;gap:4px;flex-wrap:wrap;z-index:2;max-width:90%}.keys button{padding:7px 10px;box-shadow:0 1px 4px #34342a20;color:#62505d;font-size:13px}.keys .active{color:white;background:var(--berry);font-weight:600}.keys button.via:not(.active){color:var(--berry);border:1px solid #a45f8f}.drawing{position:relative;min-width:0;min-height:0;background:#e9e8e3;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.magnify{position:absolute;right:13px;bottom:14px;display:grid;gap:3px}.magnify button{box-shadow:0 1px 5px #32342717;background:#fff;width:39px;height:36px;padding:0;font-size:21px;color:var(--berry)}.magnify button#frame,.magnify button#whole{font-size:13px}.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:#625d63}.legend i{display:inline-block;border-radius:3px;width:10px;height:10px;margin-right:5px}.steps{display:grid;gap:6px}.step{display:flex;align-items:flex-start;gap:11px;border:1px solid #e5dddf;border-radius:8px;padding:10px;width:100%;text-align:left;background:none}.step b{font-size:13px}.step small{display:block;line-height:1.6}.step.active{background:#f7ebf3;border-color:#b780a3}.stepNum{display:inline-grid;flex:none;width:22px;height:22px;place-items:center;color:#fff;border-radius:50%;font:13px Consolas;background:var(--berry)}#mode{margin:0 0 11px;display:flex;gap:6px;flex-wrap:wrap}#mode button{padding:5px 12px;font-size:13px;background:#eeeae4}#mode button.active{background:#73234f;color:white}.compass{position:absolute;right:20px;top:63px;text-align:center;color:#67445a;font-size:13px;pointer-events:none}.compass::after{display:block;content:'';margin:auto;clip-path:polygon(50% 0%,100% 100%,50% 72%,0 100%);background:currentColor;width:15px;height:22px}.list button{min-height:40px;padding:7px 10px}.list button b{font-size:14px}.list .tag{color:var(--berry);background:#f3eef0;border-radius:5px;padding:2px 7px;font-size:12px;white-space:nowrap}.list button.active .tag{background:#fff}.list button.active b{color:var(--berry)}.filters button{padding:5px 9px}.tools{padding:16px 15px 12px}#total{color:var(--berry);font-size:20px;font-weight:600;display:block}#steps+.muted{margin-top:10px}.coords{padding-top:12px;margin-top:14px;border-top:1px solid var(--mut)}.trip details{margin-top:11px;word-break:break-word}.trip summary{color:#713053;cursor:pointer;font-size:13px}.trip .codes{font-size:12px;font-family:Consolas,monospace}.trip .codes p{margin:4px 0}.pane h1{margin:0;font-size:clamp(22px,2vw,32px)}#from{margin-top:4px}#zone button{flex:1;padding:7px 5px;white-space:nowrap}.locate{display:flex;flex-wrap:wrap;gap:8px}#pick{max-width:155px;font-size:13px}#bar{position:absolute;bottom:21px;left:14px;border-bottom:2px solid #51404a;color:#51404a;font:12px Consolas;background:#fff9;padding:3px 0;pointer-events:none;white-space:nowrap}.factions{display:flex;gap:13px;flex-wrap:wrap;align-items:center}.factions a,.factions button{font-size:12px}.asideIntro{font-size:13px;color:var(--sub)}.trip details[open]{padding-bottom:12px}.mapbody{overflow:hidden}.spotlist{display:flex;justify-content:space-between;gap:8px}.tip{margin-bottom:12px;font-size:13px;color:#6b6065}.roomkey .action{cursor:pointer}.smallnote{font-size:12px;color:#80627a}
 @media(max-width:1130px){.pane{gap:10px;padding:14px}.mapbody{grid-template-columns:minmax(0,1fr) 234px}.trip{padding:12px}.keys button{padding:6px 8px}.pane h1{font-size:23px}.rowhead{gap:8px}.xs{display:none}}
 @media(max-width:965px){.mapbody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(365px,1fr) auto;overflow:visible}.pane{display:flex;flex-direction:column;overflow:auto}.trip{max-height:none;border-top:1px solid var(--mut);border-left:0}.trip .preview{float:right;margin:0 0 10px 16px;width:min(38%,280px)}.mapbody{flex:1}.steps{display:flex;flex-wrap:wrap;clear:both}.step{width:fit-content;flex:1;min-width:160px}.trip h3{font-size:15px}.keys{max-width:96%;left:9px;top:9px}.legend{gap:8px}}@media(max-width:560px){.mapbody{grid-template-rows:52vh auto}.trip .preview{width:44%}.trip .preview span{font-size:11px}.step{width:100%;min-width:100%}.pane{padding:12px}.keys button{font-size:12px;padding:5px}}
+#building{width:100%;font-size:14px;padding:9px 12px;border:1px solid var(--mut);background:#fffdfa;color:#642144;border-radius:8px}#building.inuse{border-color:#963d70;background:#fbf1f6}#real[hidden]{display:none}#real{clear:both;margin:4px 0 12px;font-size:12px;line-height:1.6}#real a{display:inline-block;color:#17695c;font-weight:600;padding:5px 0;margin-right:8px}#fit{display:block;color:#663651}#sources{font-size:12px}#title{line-height:1.3} @media(max-width:560px){#title{font-size:20px}.tools{gap:7px}#real{padding-top:3px}}
 </style></head><body><header><div class="logo"><button class="smallmenu" id="menu" aria-label="打开目录">☰　目录</button><a href="../index.html"><b>清华园</b></a><span>校园导览</span></div><nav><a href="../index.html">首页</a><a href="campus.html">全景导览</a><a href="routes.html" id="walk" class="here">楼层与路线</a><a href="catalog.html" id="ledger">逐栋核对</a><a href="资料来源.txt" target="_blank" class="xs">资料来源</a></nav></header><main><aside id="aside"><div class="tools"><div class="equal"><b>选择目的地</b><button class="smallmenu" id="close">关闭</button></div><div class="filters" id="zone"></div>
-<input type="search" id="q" placeholder="搜索地点或房号，如 G025" aria-label="查找目的地"><div class="equal"><select id="pick" aria-label="筛选目的地楼层"></select><span class="muted" id="count"></span></div></div>
-<div class="list" id="list"></div><div class="bfoot muted">路线从游戏方块计算，供存档内游览。<br><a href="audit/步行路线.csv" download>步行转折点</a>　<a href="audit/水磨房间.csv" download>水磨房号簿</a></div></aside>
+<select id="building" aria-label="切换教学楼"><option value="">教室与讲堂 · 选择楼馆</option></select>
+<input type="search" id="q" placeholder="搜索 6A101、建华楼、G025…"  aria-label="查找目的地"><div class="equal"><select id="pick" aria-label="筛选目的地楼层"></select><span class="muted" id="count"></span></div></div>
+<div class="list" id="list"></div><div class="bfoot muted">路线从游戏方块计算，供存档内游览。<br><a href="audit/教室与实景.csv" download>教室与实景</a>　<a href="audit/步行路线.csv" download>转折点</a>　<a href="audit/水磨房间.csv" download>水磨房号簿</a></div></aside>
 <section class="pane"><div class="rowhead"><div><h1 id="title"></h1><div class="minor" id="from"></div></div><div class="actions"><button class="light" id="copyStart">复制起点</button><button class="act" id="copyEnd">复制目的地传送</button></div></div>
 <div class="panel mapbody"><div class="drawing" id="box"><canvas id="map" aria-label="当前楼层与路线图"></canvas><div id="layers" class="keys"></div><div id="bar"></div><div class="compass">N</div><div class="magnify"><button id="zoomIn" aria-label="放大">+</button><button id="zoomOut" aria-label="缩小">−</button><button id="frame" title="当前楼层上的路线">路线</button><button id="whole" title="整个楼层">整层</button></div></div>
-<div class="trip" id="trip"><div id="mode"><button id="normal" class="active">步行</button><button id="lift">乘电梯</button></div><a id="panolink" class="preview"><img id="look" alt="附近地点的存档重绘"><span id="photoTitle">查看附近全景 ↗</span></a><h3>沿途楼层</h3><div id="total"></div><div class="tip" id="guide"></div><div id="steps" class="steps"></div><p class="muted" id="self"></p><div class="coords minor" id="coords"></div><details id="turns"><summary>查看沿途转弯点</summary><div class="codes" id="nodes"></div></details><p class="smallnote" id="extra"></p></div></div>
+<div class="trip" id="trip"><div id="mode"><button id="normal" class="active">步行</button><button id="lift">乘电梯</button></div><a id="panolink" class="preview"><img id="look" alt="附近地点的存档重绘"><span id="photoTitle">查看附近全景 ↗</span></a><div id="real" hidden><span id="fit"></span><a id="vr" target="_blank" rel="noreferrer">校方教室全景 ↗</a><a id="sources" target="_blank" rel="noreferrer">楼馆介绍 ↗</a></div><h3>沿途楼层</h3><div id="total"></div><div class="tip" id="guide"></div><div id="steps" class="steps"></div><p class="muted" id="self"></p><div class="coords minor" id="coords"></div><details id="turns"><summary>查看沿途转弯点</summary><div class="codes" id="nodes"></div></details><p class="smallnote" id="extra"></p></div></div>
 <div class="rowhead"><div class="legend"><span><i style="background:#812456"></i>所选路线</span><span><i style="background:#268b73"></i>门</span><span><i style="background:#e2ad3f"></i>电梯</span><span><i style="background:#554e58"></i>墙体</span><span><i style="background:#bda789"></i>家具等</span></div><div class="factions"><a href="lifts.html">电梯目录</a><button class="back" id="labels">隐藏地名</button><a id="plan" target="_blank">原始切面 ↗</a><a id="place">建筑记录 →</a></div></div>
 </section></main><div id="toast" class="toast" hidden></div><script>const DB=__DATABASE__;
 const $=id=>document.getElementById(id);
@@ -40,6 +42,8 @@ function go(a,k){
 for(let [k,t] of Object.entries(areaNames)){
  const b=el('button',t);b.id='z'+k;b.onclick=()=>{reset();go(k)};$('zone').append(b)
 }
+for(const [k,d] of Object.entries(DB))if(d.teaching)$('building').add(new Option(d.name+'  ·  '+Object.keys(d.routes).length,k));
+$('building').onchange=()=>{let k=$('building').value;if(!k)return;reset();go(k)};
 function reset(){$('q').value='';$('pick').value=''}
 function fill(){
  const q=reduce($('q').value);let filter=$('pick').value,count=0;
@@ -54,7 +58,7 @@ function fill(){
    for(let k of keys){
      const v=d.routes[k],hh=destFloor(v);
      if(filter&&(!q||area===a)&&+filter!==hh)continue;
-     if(q&&!reduce([k,alias[k],...(v.alias||[]),d.name,areaNames[a],v.group,a==='qz'?'求真书院':a==='lib'?'图书馆 逸夫馆 李文正馆':a==='gym'?'北体 冰球':'澜园 餐厅'].join(' ')).includes(q))continue;
+     if(q&&!reduce([k,alias[k],...(v.alias||[]),d.name,areaNames[a],d.short,d.short+k,d.name+k,v.group,a==='qz'?'求真书院':a==='lib'?'图书馆 逸夫馆 李文正馆':a==='gym'?'北体 冰球':a==='lan'?'澜园 餐厅':''].join(' ')).includes(q))continue;
      if(/^(g|lg)\d{3}c?$/.test(q)&&k.toLowerCase()!==q)continue;
      if(group!==v.group){group=v.group;f.append(el('h3',d.name+'　/　'+group))}
      const bt=el('button','',name===k&&area===a?'active':'');bt.dataset.key=k;
@@ -75,17 +79,27 @@ function load(){
     $('pick').replaceChildren(new Option('所有楼层',''));
     for(let y of levels(db))$('pick').add(new Option(db.hs[y],String(y)))
  }
- for(let a of Object.keys(DB))$('z'+a).classList.toggle('active',area===a);
+ for(let a of Object.keys(areaNames))$('z'+a).classList.toggle('active',area===a);
+ $('building').value=db.teaching?area:'';$('building').classList.toggle('inuse',!!db.teaching);
  $('aside').classList.remove('open');dest=db.routes[name];isLift=false;
  document.title=(alias[name]||name)+' · 清华园路线';
  $('title').textContent=(area==='qz'?'求真书院 · 水磨':db.name)+'　/　'+(dest.alias?name+' '+dest.alias[0]:alias[name]||name);
  $('from').textContent=(dest.alias?dest.alias[2]+' · '+dest.alias[1]+'　':'')+'从'+db.start+'出发，终点在 '+db.hs[destFloor(dest)]+'　·　Y '+destFloor(dest);
- $('copyEnd').onclick=()=>clip(dest.cmd||tp(dest.c));$('copyStart').onclick=()=>clip(tp([...dest.w[0],{qz:90,lib:90,lan:90,gym:180}[area],0]));
+ $('copyEnd').onclick=()=>clip(dest.cmd||tp(dest.c));$('copyStart').onclick=()=>clip(tp([...dest.w[0],({qz:90,lib:90,lan:90,gym:180}[area]??db.yaw??0),0]));
+ $('real').hidden=!dest.study;
+ if(dest.study){
+   let pic='previews/classrooms/'+dest.study+'.jpg';
+   $('look').src=pic;$('panolink').href=pic;$('panolink').target='_blank';
+   $('photoTitle').textContent=name+' · 游戏模型放大 ↗';
+   $('vr').href=dest.src;$('sources').href=dest.original;$('fit').textContent=dest.fit;
+ }else{
  const view=dest.scene||db.scene;$('panolink').href='campus.html#'+view;$('look').src=dest.cmd?'previews/rooms/'+name+'.jpg':'previews/routes/'+view+'.jpg';
  $('photoTitle').textContent=dest.cmd?name+' 室内 · 点击放大 ↗':(dest.scene?'附近全景':'入口全景')+' ↗';
  if(dest.cmd){$('panolink').href='previews/rooms/'+name+'.jpg';$('panolink').target='_blank'}else $('panolink').target='_self';
+ }
  $('place').href='catalog.html#b'+db.ix;
  $('extra').textContent=(name==='G052'?'厚德斋平面标有 G052，另处图例标为 G053。这里按平面标识。':area==='lib'?'西馆、北馆按相同层高连通。老馆有自己的层高，楼上切面以西馆和北馆为准。':area==='qz'?'按指引和游戏空间复原。房号对应门口，路线会在不同楼层之间切换。':'楼层切面与平面尺寸来自游戏模型。')+' 仅供游戏游览。';
+ if(dest.study)$('extra').textContent=dest.note+' 路线只用于游戏。';
  $('turns').open=false;$('trip').scrollTop=0;
  fill();path()
 }
@@ -103,7 +117,8 @@ function path(){
  $('normal').classList.toggle('active',!isLift);$('lift').hidden=!dest.l.length;$('lift').classList.toggle('active',isLift);
  $('total').textContent='约 '+Math.round(sum)+' 米'+(isLift?'步行':'');
  $('guide').textContent=isLift?'装有电梯模组时在面板选层，原版按 T 点选。步行距离不含乘梯段。':'点击下方路线段切换楼层，点图中的地名换目的地。';
- $('self').textContent='距离沿可走方格估算。门扇按可打开处理。';
+ $('self').textContent=(dest.study?dest.note+' ':'')+'距离按游戏方格估算，门扇按可打开处理。';
+ if(dest.study)$('extra').textContent='室内图由普通版存档重绘。家具版另有可操作的桌椅和窗帘。';
  $('steps').replaceChildren();
  segments.forEach((s,j)=>{
    let b=el('button','','step');b.append(el('span',j+1,'stepNum'));

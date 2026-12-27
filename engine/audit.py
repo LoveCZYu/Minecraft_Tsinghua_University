@@ -39,6 +39,11 @@ overrides={230:'东面中央门组对着内院，门后向北接李文正馆，�
 keys={230:'图书馆西馆 图书馆逸夫馆 西馆内侧门 西馆内院门 图书馆总馆 逸夫图书馆',231:'图书馆北馆 北馆李文正馆 北馆图书馆 北图',233:'图书馆老馆 老图书馆',542:'澜园 兰园 照澜院 照澜园 清华园社区购物中心 教工食堂',194:'北体 北体育馆 冰场 冰球场'}
 firstview={230:'v010',231:'v020',233:'v024',542:'v030',194:'v090',123:'v100',232:'a011'}
 byname={nm:f'v{i:02d}{j}' for i,(g,pts) in enumerate(read('data/routes')) for j,(nm,*c) in enumerate(pts)}
+from class_layers import TITLES,SHORT,uncertainty
+study=collections.defaultdict(list)
+for item in read('data/classrooms'):study[item['b']].append(item)
+portals=read('data/class_sources')
+landmarks=read('data/campus_sources')
 for r in rows:
  ix=r['ix'];sid=str(ix);fid=r['id'];f=fbyid[fid];cat=f['category'];name=f['name']
  geo=bysrc[fid]
@@ -56,10 +61,18 @@ for r in rows:
  if ix in C.bridge:note='连廊或过街楼，按相接楼翼与道路布置。留出下部通路，不单列独立楼门。'
  elif ix in C.shelter:note='棚架或遮雨空间，开敞边沿通行，不单列独立楼门。'
  ori=(f['source_levels'] or '');obs=levels.get(sid)
- src=f.get('source') or 'OSM 轮廓、卫星俯视'
+ src=f.get('source') or 'OSM 轮廓'
  if not f.get('source') and f['gba']:src+='、GBA 估高'
  special=ix in [230,231,233,194,542] or isq
  links=refs.get(ix,[['书院资料',qs]] if isq else foodlinks if cat=='校园餐饮' else [])
+ links=list(links)+landmarks.get(sid,[])
+ if ix in study:
+    entries0=study[ix]
+    alt+=' '+TITLES[ix]+' '+SHORT.get(ix,'')+' '+' '.join(a['cn'] for a in entries0)
+    note+=' '+TITLES[ix]+'收录 '+str(len(entries0))+' 处教学空间。'+uncertainty(entries0[0])
+    for pid in sorted({str(a['plan'])for a in entries0}):
+        page=portals[pid]
+        links.append([page['name']+' · 校方全景',page['page']])
  card=geo.g.simplify(.4)
  link='https://www.openstreetmap.org/'+('relation/' if fid in relations else 'way/')+str(fid)
  imgs=cams[sid];entries=byent[ix];entries_out=[]
@@ -85,7 +98,7 @@ for r in rows:
  status='平面或实景重点复原' if special else '专门建模' if f['method'] in ('专项重建','专门建模') else '按轮廓及类型复原'
  unnamed=not bool(name)
  D.append([ix,nm,located,territory,cat,alt,*bound,f['x'],f['z'],f['area'],f['levels'],f['height'],ori,f['gba'],f['method'],src,status,len(entries),len(extra),' / '.join(map(str,fl)),('各层可达' if flag else '另见分区路线' if special else '未逐层核对'),tp(pt),note,link,*lonlat])
- places.append(dict(i=ix,t=nm,s=located,a=cat,k=alt,zone=territory,u=unnamed,src=src,b=bound,x=f['x'],z=f['z'],h=f['height'],lv=f['levels'],area=f['area'],by=f['method'],ori=ori,gba=f['gba'],sta=status,note=note,links=links,osm=link,geo=lonlat,entries=entries_out,join=extra,fl=fl,check=flag,main=best,vs=[[k['tag'],k['c'],k['style']] for k in imgs],v=vn))
+ places.append(dict(i=ix,study=len(study.get(ix,[])),t=nm,s=located,a=cat,k=alt,zone=territory,u=unnamed,src=src,b=bound,x=f['x'],z=f['z'],h=f['height'],lv=f['levels'],area=f['area'],by=f['method'],ori=ori,gba=f['gba'],sta=status,note=note,links=links,osm=link,geo=lonlat,entries=entries_out,join=extra,fl=fl,check=flag,main=best,vs=[[k['tag'],k['c'],k['style']] for k in imgs],v=vn))
 print('Counts',group,len(D),len(E),len(conn),sum(bool(p['entries']) for p in places),sum(p['check'] for p in places))
 table('逐栋记录','内部编号|名称|片区|范围|建模类别|别名或邻近服务点|西侧X|北侧Z|东侧X|南侧Z|中心X|中心Z|平面面积约㎡|模型层数|模型高约米|原图层数或高度|遥感估高米|高度或处理方法|资料|建模情况|登记入口点|楼间及内院接点|各层站立Y|普通楼分层检查|推荐视角传送命令|说明|地图原记录|经度|纬度',D)
 table('入口清单','内部编号|名称|本楼点序|门口X|站立Y|门口Z|朝外方向|开口形式|设计宽度格|依据|位置性质|内外净空|门前视角传送命令|本地游戏画面',E)

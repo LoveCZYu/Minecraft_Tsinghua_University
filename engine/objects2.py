@@ -18,6 +18,8 @@ def register(pack):
     if k in ('lounge','gray','blue'):
         a.extend([(1,6,1,15,8.8,14,c),(1,8,11,15,16,14,c),(1,7,2,2,11,13,mute),(14,7,2,15,11,13,mute)])
     asset('chair_'+k,seating[k],a)
+ from campus_furniture import pack_assets
+ pack_assets(asset,seating,furn)
  def desk(style,wood):
     base=legs(.95,1.75,15.05,14.25,11.45,walnut if wood==oak else mute,1)
     base+=[(0,11.19,1,16,12.16,15,wood),(.75,10.4,1.55,15.25,11.2,2.45,mute)]

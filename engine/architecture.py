@@ -112,6 +112,7 @@ def elevation(f):
  style,n,step=C.describe(f,style,n,step)
  if f['building:levels'].isdigit():n=int(f['building:levels'])
  if f['height'] and f['height'].isdigit():step=max(3,int(f['height'])/n)
+ if C.num(f)==354:n,step=4,4.0
  floors[f.id]=[round(i*step) for i in range(n+1)]
  return style,n,floors[f.id]
 def feature_dir(f):

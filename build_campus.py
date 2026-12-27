@@ -28,25 +28,39 @@ def export_world():
 
 def read_world():
     call("reopen")
-    for name in ("doors2", "levels2", "walk", "lift_access", "alignment"):
+    for name in ("doors2", "levels2", "walk", "lift_access", "alignment", "class_routes"):
         call(name, "exported")
 
 
-def package():
+def furniture():
+    call("furniture_variant")
+    call("reopen", "furniture")
+    call("seats_read")
+
+
+def package_world(OUT, folder, world_file):
     if (OUT / "session.lock").exists() or (OUT / "playerdata").exists():
         raise SystemExit("Package a clean export, never a played save.")
-    target = ROOT / "releases" / WORLD_FILE
+    target = ROOT / "releases" / world_file
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as z:
         for folder in ("data", "datapacks/Qinghua", "entities", "region"):
             for f in sorted((OUT / folder).rglob("*")):
                 if f.is_file() and f.suffix in {".dat", ".mcfunction", ".json", ".mcmeta", ".mca"}:
-                    z.write(f, "Tsinghua/" + f.relative_to(OUT).as_posix())
+                    z.write(f, folder + "/" + f.relative_to(OUT).as_posix())
         for f in ("level.dat", "resources.zip", "icon.png"):
-            z.write(OUT / f, "Tsinghua/" + f)
+            z.write(OUT / f, folder + "/" + f)
         for f in ("CREDITS.md", "PLAY.md"):
             if Path(f).is_file():
-                z.write(f, "Tsinghua/" + f)
+                z.write(f, folder + "/" + f)
     print("World archive", target.name, target.stat().st_size, "bytes", flush=True)
+
+
+def package():
+    package_world(OUT, "Tsinghua", WORLD_FILE)
+
+
+def package_furniture():
+    package_world(ROOT / "work" / "Furnished", "Tsinghua_Furniture", "Tsinghua-University-Furniture-1.21.1.zip")
 
 
 def renderer():
@@ -62,6 +76,7 @@ def renderer():
 
 def guide():
     renderer()
+    call("class_camera")
     call("roomviews", "render", "guide", "redo")
     call("tour", "thumb", "pano", "redo")
     call("air")
@@ -76,13 +91,13 @@ def guide():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("steps", metavar="step", nargs="+", choices=["world", "read", "zip", "renderer", "guide", "movie"])
+    parser.add_argument("steps", metavar="step", nargs="+", choices=["world", "read", "furniture", "furniture_zip", "zip", "renderer", "guide", "movie"])
     args = parser.parse_args()
     os.chdir(ROOT)
     os.environ.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1")
     for folder in ("work", "releases", "previews", "audit"):
         Path(folder).mkdir(exist_ok=True)
-    actions = {"world": export_world, "read": read_world, "zip": package, "renderer": renderer,
+    actions = {"furniture": furniture, "furniture_zip": package_furniture, "world": export_world, "read": read_world, "zip": package, "renderer": renderer,
                "guide": guide, "movie": lambda: call("campus_movie", "render")}
     for name in args.steps:
         actions[name]()

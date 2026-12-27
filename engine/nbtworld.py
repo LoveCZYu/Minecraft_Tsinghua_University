@@ -15,13 +15,17 @@ out=Path('work/Tsinghua')
 def read():
  global meta,vol,palette,listing,statelist
  meta=json.loads(Path('work/model.json').read_text(encoding='utf8'))
- vol=np.load('work/volume.npy',mmap_mode='r')
- palette=meta['palette']
+ if os.environ.get('QH_FURNISHED')=='1':
+    vol=np.load('work/furniture_volume.npy',mmap_mode='r')
+    palette=json.loads(Path('work/furniture_palette.json').read_text(encoding='utf8'))
+ else:
+    vol=np.load('work/volume.npy',mmap_mode='r')
+    palette=meta['palette']
  listing=[block(s) for s in palette]
  statelist=[payload(v) for v in listing]
 def block(s):
  name,_,p=s.partition('[')
- t=C({'Name':S('minecraft:'+name)})
+ t=C({'Name':S(name if ':' in name else 'minecraft:'+name)})
  if p:t['Properties']=C({k:S(v) for k,v in [prop.split('=') for prop in p.strip(']').split(',')]})
  return t
 def payload(v):

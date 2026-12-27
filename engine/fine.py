@@ -150,6 +150,8 @@ def chair(x,y,z,f,kind='oak'):put(x,y,z,seat(kind,f))
 def seat(kind,face):return seating.get(kind,'oak_stairs')+'[facing='+face+']'
 seating={'oak':'andesite_stairs','blue':'prismarine_brick_stairs','red':'nether_brick_stairs','gray':'polished_andesite_stairs','lounge':'dark_prismarine_stairs','white':'diorite_stairs'}
 furn={'desk':'polished_diorite_stairs','lab':'polished_granite_stairs','computer':'purpur_stairs','study':'end_stone_brick_stairs','meal':'granite_stairs','basin':'sandstone_stairs','vendor':'cut_copper_stairs','gym':'exposed_cut_copper_stairs','piano':'waxed_cut_copper_stairs','service':'waxed_exposed_cut_copper_stairs','nightstand':'waxed_oxidized_cut_copper_stairs','counter':'oxidized_cut_copper_stairs','quiet':'waxed_weathered_cut_copper_stairs','printer':'weathered_cut_copper_stairs','sofa':'red_sandstone_stairs','tabletennis':'mossy_stone_brick_slab','paper':'polished_blackstone_button','lamp':'polished_blackstone_pressure_plate','bed':'stone_stairs','locker':'red_nether_brick_slab'}
+from campus_furniture import configure
+configure(seating,furn)
 def obj(kind,f=south):return furn[kind]+'[facing='+f+']'
 def furni(x,y,z,kind,f=south):put(x,y,z,obj(kind,f))
 def deskrows(x1,z1,x2,z2,y,kind='study',chairs='oak',step=4,aisle=5,side=south):

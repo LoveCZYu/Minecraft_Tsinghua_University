@@ -15,7 +15,7 @@
 <section class="panel details"><div class="rowhead"><h3>外墙与垂直通行</h3><a href="lifts.html" id="liftLink">电梯目录 →</a></div><div class="planCols"><div id="sigplate"><a target="_blank" id="outwall"><img id="facadePic" alt="从存档取景的题字" style="border-radius:7px;width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></a><p class="muted" id="sigtext"></p></div><div id="liftBox"></div></div></section>
 <section class="panel details"><div class="rowhead"><h3 id="doors"></h3><span class="muted">点选任一行切换画面</span></div><div id="table" class="scroll"></div><div class="tipline" id="checks"></div></section>
 <section class="panel details" id="joinBox"><h3>内院与跨楼连接</h3><div class="scroll" id="jtable"></div></section>
-<section class="panel details"><h3>记录范围与下载</h3><div class="data"><a href="audit/轮廓比对.csv" download>轮廓比对 CSV</a><a href="audit/道路比对.csv" download>道路比对 CSV</a><a href="audit/楼层与题字总表.csv" download>楼层与题字 CSV</a><a href="audit/电梯停层.csv" download>电梯 CSV</a><a href="audit/外墙题字.csv" download>墙面字样 CSV</a><a href="audit/逐栋记录.csv" download>逐栋记录 CSV</a><a href="audit/入口清单.csv" download>入口清单 CSV</a><a href="audit/相连通道.csv" download>连接处 CSV</a><a href="audit/步行路线.csv" download>步行路线 CSV</a><a href="audit/水磨房间.csv" download>水磨房间 CSV</a><a href="audit/水磨门口.csv" download>水磨门口 CSV</a><a href="资料来源.txt" target="_blank">资料与说明</a></div>
+<section class="panel details"><h3>记录范围与下载</h3><div class="data"><a href="audit/教室与实景.csv" download>教室与实景 CSV</a><a href="audit/家具布置.csv" download>家具布置 CSV</a><a href="audit/电梯实乘.csv" download>电梯实乘 CSV</a><a href="audit/轮廓比对.csv" download>轮廓比对 CSV</a><a href="audit/道路比对.csv" download>道路比对 CSV</a><a href="audit/楼层与题字总表.csv" download>楼层与题字 CSV</a><a href="audit/电梯停层.csv" download>电梯 CSV</a><a href="audit/外墙题字.csv" download>墙面字样 CSV</a><a href="audit/逐栋记录.csv" download>逐栋记录 CSV</a><a href="audit/入口清单.csv" download>入口清单 CSV</a><a href="audit/相连通道.csv" download>连接处 CSV</a><a href="audit/步行路线.csv" download>步行路线 CSV</a><a href="audit/水磨房间.csv" download>水磨房间 CSV</a><a href="audit/水磨门口.csv" download>水磨门口 CSV</a><a href="资料来源.txt" target="_blank">资料与说明</a></div>
 <p class="minor docs">796 处轮廓包含相连建筑、楼翼、棚架及部分周边设施。763 处有登记入口，其余 33 处未单列门点。一个宽门组可能有多个点。坐标为游戏方格，Y 为站立高度。中心位置按轮廓计算，门前画面可以点开放大。<br>以楼图和照片为参考的门也有取整和补配。其余主要从道路、步道、开间和用途推定。通行检查只涵盖游戏方块。未能逐栋取得实测尺寸、现状照片和室内图纸。</p></section>
 </section></main><div class="toast" hidden id="toast"></div><script>const DB=__DATABASE__;
 const $=id=>document.getElementById(id);
@@ -92,6 +92,8 @@ function refresh(){
   $('map').href='campus.html#map/b'+ix(p.i);
   $('look').hidden=!p.v;$('look').href='campus.html#'+p.v;
   let area=[230,231,233].includes(p.i)?'lib':p.i===542?'lan':p.i===194?'gym':p.zone==='水磨园区'?'qz':'';
+  if(p.study)area='t'+p.i;
+  $('walklink').textContent=p.study?'查看 '+p.study+' 间教室与讲堂':'楼层路线';
   $('walklink').hidden=!area;$('walklink').href='routes.html#'+area;
   $('strip').hidden=p.vs.length<2;$('strip').replaceChildren();
   if(p.vs.length>1)p.vs.forEach((v,j)=>{let b=el('button',''),im=new Image();im.alt='';im.src=file(v);b.append(im,el('small',(j+1)+' · '+p.entries[j][3]+'侧'));b.onclick=()=>choose(p.i,j);$('strip').append(b)});

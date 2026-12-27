@@ -80,8 +80,9 @@ public final class CampusLifts implements ModInitializer {
     }
     private record Request(Shaft shaft, ServerPlayerEntity player, int from, int to) {}
 
-    @Override public void onInitialize() {
-        try (var stream=Objects.requireNonNull(CampusLifts.class.getResourceAsStream("/shafts.tsv"));
+    private static void registry(String file) {
+        SHAFTS.clear();
+        try (var stream=Objects.requireNonNull(CampusLifts.class.getResourceAsStream(file));
              var input=new BufferedReader(new InputStreamReader(stream,StandardCharsets.UTF_8))) {
             for (String line;(line=input.readLine())!=null;) {
                 if(line.isBlank())continue;
@@ -94,6 +95,9 @@ public final class CampusLifts implements ModInitializer {
                 if(SHAFTS.put(key(shaft.x,shaft.z),shaft)!=null) throw new IOException("Duplicate shaft position");
             }
         } catch(IOException e){throw new IllegalStateException("Cannot read lift catalogue",e);}
+    }
+    @Override public void onInitialize() {
+        registry("/shafts.tsv");
         ServerLifecycleEvents.SERVER_STARTED.register(CampusLifts::start);
         ServerLifecycleEvents.SERVER_STOPPING.register(CampusLifts::end);
         ServerTickEvents.START_SERVER_TICK.register(CampusLifts::detect);
@@ -102,12 +106,14 @@ public final class CampusLifts implements ModInitializer {
     }
     private static void start(MinecraftServer server) {
         if(server.getCommandFunctionManager().getFunction(SIGNATURE).isEmpty())return;
+        boolean extended=server.getCommandFunctionManager().getFunction(Identifier.of("qinghua","classrooms")).isPresent();
+        registry(extended?"/shafts.tsv":"/shafts-v1.tsv");
         history=server.getSavePath(WorldSavePath.ROOT).resolve("data").resolve("tsinghua_lifts");
         try {
             Files.createDirectories(history);
             for(Shaft s:SHAFTS.values()) if(Files.isRegularFile(s.journal()))restoreSaved(server.getOverworld(),s);
             campus=server;
-            LOG.info("Lift controller active in Tsinghua University");
+            LOG.info("Lift controller active in Tsinghua University. {} shafts",SHAFTS.size());
         } catch(Exception e){LOG.error("Could not prepare lift restoration. Using the map controls.",e);}
     }
     private static void end(MinecraftServer server) {

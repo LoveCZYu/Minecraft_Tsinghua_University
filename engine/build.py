@@ -39,8 +39,11 @@ if __name__=='__main__':
  portals.clean_after();portals.targeted();portals.vertical();portals.ramps()
  import study_detail
  study_detail.fit()
+ import teachingrooms
+ teachingrooms.shell()
  import lift_sites
  lift_sites.add()
+ teachingrooms.add()
  import sitefit
  sitefit.finish()
  import lettering
