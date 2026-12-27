@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清华园 · 校园导览</title>
+<style>
+:root{--ink:#302838;--muted:#756c78;--line:#e3dedc;--plum:#672a65;--paper:#fbfaf7;--sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:14px var(--sans);color:var(--ink);overflow:hidden}button,input,select{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #be91bd;outline-offset:2px}button:hover{filter:brightness(.93)}button:active{transform:translateY(1px)}[hidden]{display:none!important}
+svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex-shrink:0}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand svg{height:36px;width:56px;color:var(--plum);stroke-width:1.6}.brand strong{font:700 29px/1 STKaiti,KaiTi,serif;letter-spacing:4px;color:var(--plum)}.brand small{padding:1px 0 0 16px;border-left:1px solid #cfc6ce;color:#6f636f;font-size:13px;letter-spacing:2px}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:4px;background:#eeeae9;border:1px solid #e9e3e7;border-radius:11px;gap:2px}
+.tabs button{height:34px;border-radius:7px;padding:0 18px;color:#706571}
+.tabs button[aria-pressed=true]{background:white;color:var(--plum);font-weight:600;box-shadow:0 1px 4px #21162421}.headright{display:flex;gap:18px;align-items:center;font-size:13px}.headright span{color:#766f79;font-variant-numeric:tabular-nums}.headright button{color:var(--plum)}
+main{height:calc(100dvh - 68px);display:grid;grid-template-columns:350px 1fr;position:relative}
+aside{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--paper);z-index:3}
+.tools{padding:21px 19px 12px}.search{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #d7ced7;padding:12px 13px;border-radius:9px;color:#8b818a}
+.search:focus-within{box-shadow:0 0 0 2px #dac2d8}
+#search{width:100%;min-width:0;background:none;border:none;outline:none;color:var(--ink)}#search::placeholder{color:#91888f}
+#categories{display:flex;justify-content:space-between;align-items:center;padding-top:16px;gap:10px}select{background:transparent;max-width:185px;border:0;font-size:13px;color:var(--plum);font-weight:600;padding:5px 3px;cursor:pointer}
+#amount{font-size:12px;color:var(--muted);white-space:nowrap}
+#locations{list-style:none;overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 12px;margin:0;flex:1;scrollbar-width:thin;scrollbar-color:#d5ccd5 transparent}#locations li{margin:3px 0}
+.row{display:flex;gap:13px;width:100%;text-align:left;justify-content:flex-start;padding:10px;border-radius:9px;min-height:62px}
+.row:hover{background:#f0eded;filter:none}.row.active{background:#efe5ef;color:#61235e}
+.row img{width:88px;height:56px;object-fit:cover;flex:none;border-radius:5px;background:#e6e1dc}.row>div{min-width:0;display:grid;gap:5px;flex:1}.row b{font-size:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:600}.row small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .arrow{width:14px;color:var(--plum);opacity:0}.row.active .arrow,.row:hover .arrow{opacity:1}
+.row .dot{width:36px;height:36px;border-radius:50%;background:#ece8e3;color:#867481;display:grid;place-items:center}
+.empty{color:var(--muted);padding:36px 13px;line-height:2}.group{color:var(--muted);font-size:11.5px;letter-spacing:1.5px;padding:14px 10px 6px;font-weight:600}
+.foot{font-size:11px;line-height:1.7;border-top:1px solid var(--line);padding:14px 21px;color:var(--muted)}a{color:inherit}
+#scene{min-width:0;min-height:0;position:relative;overflow:hidden;background:#dbdfcf;isolation:isolate}
+#scene:fullscreen{width:100vw;height:100vh}
+#wrapper,#globe,#map,#fallback{width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+#wrapper{background:#3a382f no-repeat center/cover}
+#globe,#map{cursor:grab}#globe:active,#map:active{cursor:grabbing}
+#map{background:radial-gradient(#c9c8be .72px,transparent .95px) 0 0/14px 14px,#edeee5}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#161220c9 0%,#21172580 12%,transparent 34%),linear-gradient(#19182726,transparent 15%)}
+#hud{position:absolute;top:20px;right:20px;display:grid;gap:10px;color:#382f3f}
+.hgroup{overflow:hidden;display:grid;box-shadow:0 2px 12px #18112023;border-radius:10px;background:#fffefbec;backdrop-filter:blur(14px)}
+.hgroup button{width:41px;height:41px}.hgroup button+button{border-top:1px solid #d9d1d6}.hgroup button:hover{background:white}
+#info{position:absolute;bottom:0;left:0;right:0;color:white;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:0 32px 32px;pointer-events:none}
+#info button{pointer-events:auto}#info .lead{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:70%}
+.eyebrow{font-size:12px;letter-spacing:1px;opacity:.94}h1{font-family:"Noto Serif SC","Source Han Serif SC",SimSun,serif;font-size:clamp(25px,3.5vw,48px);font-weight:600;line-height:1.22;letter-spacing:.06em;margin:0}
+.position{display:flex;align-items:center;gap:10px;font:13px Consolas,var(--sans);color:#fdfafc}
+.action{display:flex;align-items:center;gap:10px}
+.round{border:1px solid #ffffff96;color:white;width:42px;height:42px;border-radius:50%;background:#170f1a44;backdrop-filter:blur(6px)}
+.primary{padding:12px 17px;background:var(--plum);color:white;font-size:13px;font-weight:600;border-radius:9px;white-space:nowrap}
+.action .primary{background:var(--paper);color:var(--plum);margin-right:5px}
+#mapcard{position:absolute;bottom:21px;left:23px;width:min(406px,calc(100% - 46px));background:#fffefa;box-shadow:0px 4px 20px #15271d36;display:grid;gap:12px;border:1px solid #e7e2dd;padding:16px;border-radius:14px}
+#cardmain{display:flex;align-items:center;gap:14px}#cardmain img{object-fit:cover;width:104px;height:76px;border-radius:8px;background:#e3ddda}
+#cardmain h2{font-size:19px;margin:3px 0 6px;line-height:1.4}.light{color:var(--muted);font-size:12px;line-height:1.6}#mapactions{display:flex;gap:10px}#mapactions .primary{flex:1}.secondary{background:#f1ebf0;color:var(--plum);padding:10px 15px;border-radius:9px;font-size:13px}
+#status{position:absolute;top:20px;left:20px;color:#3a3240;backdrop-filter:blur(9px);background:#fffdf5e6;border-radius:20px;font-size:12px;padding:8px 13px;display:flex;align-items:center;gap:7px;box-shadow:0px 1px 7px #1711241a;pointer-events:none}
+#toast{position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:4;background:#271f2ee6;color:#fff;padding:13px 18px;border-radius:12px;max-width:95%;word-break:break-word;box-shadow:0 2px 10px #210d1716}
+#scale{position:absolute;bottom:24px;right:24px;color:#403745;font:12px Consolas;display:grid;gap:6px;justify-items:end;text-shadow:0 0 3px white,1px 1px white}
+#bar{background:#433647;box-shadow:0 0 0 1px white;height:3px}
+#dialog{max-width:520px;border:0;padding:32px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 14px 80px #21142942}
+#dialog::backdrop{background:#21142c6e;backdrop-filter:blur(5px)}
+#dialog h2{margin:0 0 16px;font-family:SimSun,serif;letter-spacing:1px;font-size:24px}
+#dialog p{line-height:1.9;font-size:14px}#dialog a{color:var(--plum)}#dialog button{margin-top:6px}
+#menu,#drawerClose{display:none}code{font:13px Consolas,monospace;color:var(--plum);overflow-wrap:anywhere}
+@media(max-width:1080px){main{grid-template-columns:295px 1fr}.row img{width:71px;height:50px}.brand small,.headright span{display:none}#info{padding:0 20px 24px}.primary{padding:11px 13px}#info h1{font-size:29px}#info .lead{max-width:61%}}
+@media(max-width:860px){main{grid-template-columns:1fr}aside{position:absolute;top:0;bottom:0;left:-365px;width:min(350px,100vw);box-shadow:1px 12px 16px #1b131e20}aside.open{left:0}#menu,#drawerClose{display:inline-flex}#menu{margin-right:1px}.brand svg.logo,.headright b,.headright a{display:none!important}header{height:58px;padding:0 12px}.brand{gap:6px}.brand strong{font-size:20px;letter-spacing:1px}main{height:calc(100dvh - 58px)} .tabs button{padding:0 8px;font-size:13px;height:30px}.tabs{left:57%}.tabs svg{display:none}#hud{top:14px;right:13px}.hgroup button{width:36px;height:36px}#info{display:grid;gap:15px;padding:0 17px 19px}#info .lead{max-width:calc(100vw - 30px)}#mapcard{bottom:22px;left:12px;width:min(377px,calc(100% - 24px))}#scale{bottom:5px;right:14px}#scale span{background:#fff9}#status{font-size:11px;left:13px;top:15px}#cardmain img{width:89px;height:68px}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="place" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h9a2 2 0 0 1 2 2"/></symbol>
+<symbol id="wide" viewBox="0 0 24 24"><path d="M2 5q10 5 20 0v14q-10-5-20 0Z"/><path d="m3 17 5-6 4 3 3-2 6 5"/><circle cx="15.5" cy="10" r="1"/></symbol>
+<symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></symbol>
+</defs></svg>
+<header><div class="brand"><button id="menu" aria-label="地点菜单"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<svg class="logo" viewBox="0 0 56 36"><path d="M1 33h54M3 33V17h7l5-5V6h-2V4h10V2h10v2h10v2h-2v6l5 5h7v16M7 33v-8a4 4 0 0 1 8 0v8M41 33v-8a4 4 0 0 1 8 0v8M15 6h26M20 33V20a8 8 0 0 1 16 0v13M15 11h26M17 13v19M39 13v19M25 8h.5M28 8h.5M31 8h.5"/></svg>
+<a href="../index.html" style="text-decoration:none"><strong>清华园</strong></a><small>校园导览</small></div>
+<nav class="tabs"><button id="sphere" aria-pressed="true"><svg><use href="#wide"/></svg>全景</button><button id="fly" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 19 9-16 9 16-9-4z"/></svg>俯瞰</button><button id="plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></svg>地图</button></nav>
+<div class="headright"><a style="color:var(--plum)" href="routes.html">楼层与路线</a><a style="color:var(--plum)" href="catalog.html">逐栋核对</a><button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg><b>游览说明</b></button></div></header>
+<main>
+<aside id="side">
+<div class="tools"><div class="search"><svg><use href="#searchIcon"/></svg><input id="search" type="search" placeholder="搜楼名、商户、房号或 #编号" aria-label="搜索地点"><button id="drawerClose" aria-label="关闭地点菜单">关闭</button></div>
+<div id="categories"><select id="group" aria-label="按区域查看"><option value="*">地面与室内</option><option value="air">空中俯瞰</option><option value="lifts">电梯</option><option value="rooms">水磨房号</option><option value="buildings">逐栋位置</option><option value="all">全部地点</option></select><span id="amount"></span></div></div>
+<ul id="locations"></ul>
+<div class="foot"><a href="lifts.html">电梯</a>　<a href="routes.html">楼层路线</a>　<a href="catalog.html">逐栋核对</a>　<a href="清华园全图.png">全图</a><br>全景按存档重绘，实际画面以游戏为准。<br>地理数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a></div>
+</aside>
+<section id="scene" aria-label="清华园游览区">
+<div id="wrapper"><canvas id="globe"></canvas><canvas id="fallback" hidden></canvas></div><canvas id="map" hidden></canvas>
+<div id="shade"></div><div id="status"><svg><use href="#wide"/></svg><span id="statusText">拖动环视 · 滚轮缩放</span></div>
+<div id="hud">
+<div class="hgroup"><button title="全屏" id="expand"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div>
+<div class="hgroup"><button id="plus" title="放大"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><button id="minus" title="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<div class="hgroup"><button id="center" title="回到默认视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m10 7h-3m-7 10v-3M2 12h3"/></svg></button>
+<button id="names" hidden title="显示或隐藏地名"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M8 20h8"/></svg></button></div>
+</div>
+<div id="info"><div class="lead"><span class="eyebrow" id="district"></span><h1 id="title">二校门</h1><span class="position"><svg><use href="#place"/></svg><span id="position"></span></span></div><div class="action">
+<button class="primary" id="copyA"><svg><use href="#copy"/></svg>复制传送命令</button>
+<button class="round" id="prev" title="上一站"><svg style="transform:rotate(180deg)"><use href="#arr"/></svg></button>
+<button class="round" id="next" title="下一站"><svg><use href="#arr"/></svg></button></div></div>
+<div id="mapcard" hidden><div id="cardmain"><img alt="" id="spotPhoto"><div><span id="classLabel" class="light"></span><h2 id="spotName"></h2><div class="light" id="cardDesc"></div></div></div>
+<a id="detailLink" style="font-size:13px;color:var(--plum)" hidden>查看入口与建模资料 →</a><div id="mapactions"><button class="primary" id="copyB"><svg><use href="#copy"/></svg>复制传送命令</button><button id="see" class="secondary"><svg><use href="#wide"/></svg>查看全景</button></div></div>
+<div id="scale" hidden><span></span><div id="bar"></div></div>
+<div id="toast" role="status" hidden></div>
+</section>
+</main>
+<dialog id="dialog"><h2>游览清华园</h2>
+<p><a href="清华园全图.png" target="_blank">查看校园全图</a>　<a href="routes.html">查看楼层与路线</a>　<a href="catalog.html">逐栋核对</a></p>
+<p>在全景中拖动鼠标转身，滚轮调整视野。用左右方向键切换站点，或在地图上点选建筑。搜索框可查找楼名、水磨房号或建筑编号。地图里的虚线包括水磨园区。标为俯看的位置需先开启飞行。</p>
+<p>点击“复制传送命令”，回到清华园存档，按 <code>T</code> 后粘贴并回车。空中坐标须先双击空格进入飞行。右键导览书可翻页传送，找不到书时输入 <code>/function qinghua:guide</code>。</p>
+<p>地图朝向以校园主轴为准，顶部接近北。轮廓按米换算，室内布局、楼高、树种和部分立面为估算。全景为存档的独立渲染，未使用游戏光影截图。</p>
+<p class="light">地理数据 © OpenStreetMap 贡献者，ODbL 1.0。高度参考 GlobalBuildingAtlas，树冠参考 Meta 与 WRI。<a href="资料来源.txt" target="_blank">资料和范围</a></p>
+<button class="primary" id="done">返回校园</button></dialog>
+<script>
+const DB=__CAMPUS_DATA__;

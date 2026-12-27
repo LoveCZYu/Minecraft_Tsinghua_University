@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逐栋核对 · 清华园</title><style>*{box-sizing:border-box}body{--ink:#2c2a2d;--sub:#756d73;--berry:#702254;--dark:#511639;--pale:#f6edf3;--mut:#dedbd6;--paper:#fffdfa;--bg:#f4f3ef;margin:0;color:var(--ink);font:14px/1.58 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg)}a{color:var(--berry);text-decoration:none}a:hover{text-decoration:underline}input,button,select{font:inherit;color:inherit;border:0;border-radius:7px}button,select{cursor:pointer;background:white}button,a,select{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b9789e;outline-offset:2px}h1,h2,h3,p,figure{margin:0}input,select{border:1px solid var(--mut);padding:8px 11px;min-width:0;background:#fff}input[type=search]{width:100%}header{height:68px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,3vw,58px);border-bottom:1px solid var(--mut)}.logo{display:flex;align-items:center;color:var(--berry);gap:14px;white-space:nowrap}.logo b{font:700 30px STKaiti,KaiTi,serif;letter-spacing:3px}.logo span{letter-spacing:2px;color:#766873;padding-left:15px;border-left:1px solid #d8cbd3}header nav{display:flex;align-items:center;gap:clamp(15px,2.7vw,38px)}nav a{color:#574e54}nav a.here{color:var(--berry);font-weight:bold;position:relative}nav a.here:after{content:"";position:absolute;bottom:-21px;left:2%;width:96%;height:3px;background:var(--berry)}main{display:grid;grid-template-columns:clamp(295px,25vw,385px) 1fr;max-width:1960px;margin:auto;height:calc(100dvh - 68px)}aside{border-right:1px solid var(--mut);background:var(--paper);display:flex;flex-direction:column;min-height:0}.tools{padding:18px 20px 12px;display:grid;gap:11px;border-bottom:1px solid var(--mut)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button,.light,.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;background:transparent;border:1px solid #d6ccd1;border-radius:7px;color:var(--berry);font-size:13px;text-decoration:none;font-weight:500}.filters button{font-size:13px;color:#645860;padding:4px 10px;border-radius:6px}.filters button:hover,.light:hover{background:#f7f0f4;border-color:#bd93ae;text-decoration:none}.filters button.active,.act{background:var(--berry);color:white;border-color:var(--berry);text-decoration:none}.act:hover{background:var(--dark);text-decoration:none}.muted,small{color:var(--sub);font-size:12px}.mono{font-variant-numeric:tabular-nums;font-family:Consolas,monospace}.equal{display:flex;align-items:center;justify-content:space-between;gap:8px}.list{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;padding:4px 9px 16px}.list button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;background:none;padding:10px;min-height:52px;margin-top:1px}.list button.active{background:var(--pale);color:var(--berry)}.list button:hover{background:#f3efef}.list img{width:77px;height:55px;object-fit:cover;border-radius:5px;background:#e9e7e1;flex:none}.list button>span{min-width:0;flex:1}.list button b,.list button small{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.list button b{font-weight:600;font-size:14px}.list button small{margin-top:3px}.list h3{color:#76646d;font-size:12px;letter-spacing:1px;padding:16px 10px 4px}.bfoot{border-top:1px solid var(--mut);padding:12px 19px;line-height:1.7}.pane{min-width:0;overflow:auto;padding:clamp(17px,2.2vw,35px);scrollbar-width:thin}.pane h1{font:700 clamp(24px,2vw,34px)/1.32 "Microsoft YaHei UI",sans-serif;margin:6px 0 5px;letter-spacing:.5px}.kicker{color:var(--berry);font-size:13px;letter-spacing:1.5px;font-weight:600}.panel{background:var(--paper);border-radius:13px;border:1px solid var(--mut);overflow:hidden;min-width:0}.actions{display:flex;gap:9px;flex-wrap:wrap}.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#291325ed;color:white;border-radius:25px;padding:10px 23px;z-index:10;white-space:nowrap}.rowhead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.smallmenu{display:none}.num{font:13px Consolas,monospace;letter-spacing:.7px}.back{color:var(--berry);padding:0;background:none;font-size:13px}.minor{color:#6b6168;font-size:13px}code{font:14px Consolas,monospace}.empty{padding:30px 14px;color:var(--sub)}[hidden]{display:none!important}@media(max-width:1040px){header{padding:0 16px}.logo span,.xs{display:none}header nav{font-size:13px;gap:16px}.pane{padding:19px}.list img{width:63px;height:48px}}@media(max-width:820px){main{display:block;height:calc(100dvh - 56px)}aside{position:fixed;top:56px;bottom:0;width:min(92vw,362px);left:-400px;z-index:12;transition:left .16s}aside.open{left:0;box-shadow:5px 8px 22px #312a3522}.pane{height:100%;padding:16px}.smallmenu{display:inline-flex;align-items:center;color:var(--berry);font-size:14px;padding:4px 6px;background:none}header{height:56px}.logo{gap:5px}.logo b{font-size:24px}nav a.here:after{bottom:-16px}.list img{width:76px;height:52px}.xs{display:none}}@media(max-width:540px){.logo b,nav a.here{display:none}header nav{gap:13px}.act,.light{font-size:12px;padding:6px 9px}header{padding:0 10px}.pane h1{font-size:22px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(265px,1fr);gap:17px;align-items:stretch;margin:18px 0}
+.area{padding:19px}.area p{font-size:14px;line-height:1.8}.area .src{margin:12px 0}.area .linkrow{display:flex;gap:5px 13px;flex-wrap:wrap;font-size:13px}.area h3,.details h3{font-size:16px;margin-bottom:10px}.caps{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.flag{padding:3px 8px;font-size:12px;line-height:1.55;background:#e6f2ec;color:#206748;border-radius:5px}.flag.guess{color:#88501d;background:#ffefd8}.hero{position:relative;overflow:hidden;background:#dedad5}.hero img{display:block;width:100%;height:auto;aspect-ratio:704/424;object-fit:cover}.hero label,.hero span{position:absolute;top:11px;left:11px;border-radius:6px;color:white;font-size:12px;background:#1b1a20c9;padding:4px 10px;pointer-events:none}.hero span{right:11px;left:auto}.figbody{padding:13px 17px 16px}.figbody p{margin-top:7px;font-size:13px;color:#60565f}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 8px;margin:0 0 17px;padding:0 0 17px;border-bottom:1px solid var(--mut)}.facts b{display:block;font-size:19px;font-weight:600;color:#51273c}.facts small{display:block;margin-bottom:2px}.details{padding:17px 20px;margin:16px 0}.tab{border-collapse:collapse;width:100%;font-size:13px}.tab td,.tab th{padding:10px 8px;text-align:left;border-bottom:1px solid #ebe5e6;line-height:1.65}.tab th{font-size:12px;color:var(--sub);font-weight:500}.tab tr:last-child td{border:0}.tab tr.seen{background:var(--pale)}.tab tbody tr{cursor:pointer}.tab tr:hover td{background:#f7f1f4}.tab button{white-space:nowrap;color:var(--berry);background:transparent;font-size:13px}.tab .mono{white-space:nowrap}.scroll{overflow:auto}.tipline{padding:5px 0;line-height:1.8;font-size:13px;color:#6f6868}.strip{display:flex;gap:8px;overflow:auto;padding:9px 15px 0}.strip button{border:2px solid transparent;padding:0;overflow:hidden;flex:0 0 80px;background:#eee9e5;border-radius:6px}.strip button.selected{border-color:var(--berry)}.strip img{display:block;width:100%;height:45px;object-fit:cover}.strip small{font-size:11px}.statsrc{margin:14px 0;color:var(--sub);font-size:13px}#zone{max-width:44%;font-size:13px}#order{flex:1;font-size:13px}.nameLine{display:flex;gap:12px;align-items:center}.topact{white-space:nowrap}.picrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}.picrow .act{align-self:start}#short{font-weight:600;line-height:1.6}.mini{display:flex;gap:12px;flex-wrap:wrap}.data,.data a{font-size:12px}.data{display:flex;gap:8px 16px;flex-wrap:wrap}.docs{line-height:1.85;margin-top:11px}.docs b{color:#54404e}.snap{align-self:start}.light{background:white}.tipline a{display:inline-block}.ref{border-top:1px solid var(--mut);padding-top:10px;margin-top:12px}
+@media(max-width:1160px){.duo{grid-template-columns:1fr}.facts{grid-template-columns:repeat(4,minmax(0,1fr))}.rowhead{align-items:flex-start}.figbody{padding:10px 13px}.details,.area{padding:14px 16px}.hero img{max-height:48vh;object-fit:contain;background:#dedbd7}}@media(max-width:540px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.picrow{display:block}.picrow button{margin-top:10px}.tab{font-size:12px}}
+.planCols{display:grid;grid-template-columns:1.04fr 1fr;gap:23px;align-items:center}.paperPlot{border-radius:8px;position:relative;background-color:#efede5;background-image:linear-gradient(#8070670c 1px,transparent 1px),linear-gradient(90deg,#8070670c 1px,transparent 1px);background-size:20px 20px}.paperPlot svg{width:100%;height:260px;display:block}.miniKey{padding:5px 12px 11px;text-align:center;font-size:12px}.miniKey i,.miniKey span{display:inline-block;width:13px;height:10px;margin-right:4px}.miniKey i{background:#93c5bb}.miniKey span{border:2px solid #9d2962}.shaft{display:grid;gap:5px;margin:8px 0 14px;justify-items:start}.shaft+.shaft{border-top:1px solid #ddd5cc;padding-top:13px}#sigtext{margin-top:8px}#metres{margin-top:9px}#metres b{font-size:17px}@media(max-width:1160px){.planCols{grid-template-columns:1fr}.paperPlot svg{height:220px}}</style></head><body><header><div class="logo"><button class="smallmenu" id="menu" aria-label="打开目录">☰　目录</button><a href="../index.html"><b>清华园</b></a><span>校园导览</span></div><nav><a href="../index.html">首页</a><a href="campus.html">全景导览</a><a href="routes.html" id="walk">楼层与路线</a><a href="catalog.html" id="ledger" class="here">逐栋核对</a><a href="资料来源.txt" target="_blank" class="xs">资料来源</a></nav></header>
+<main><aside id="aside"><div class="tools"><div class="equal"><b>建筑目录</b><button class="back" id="reset">清除筛选</button><button class="smallmenu" id="close">关闭</button></div><input id="q" type="search" placeholder="楼名、商户或编号，如 230" aria-label="搜索建筑"><div class="filters" id="fast"></div><div class="equal"><select id="zone" aria-label="范围"><option value="">全部片区</option><option>主校界内</option><option>水磨园区</option><option>周边衔接</option></select><select id="order" aria-label="核对范围"><option value="">全部记录</option><option value="diff">轮廓超出需复查</option><option value="lift">已设电梯</option><option value="caption">有题字记录</option><option value="detail">重点复原</option><option value="album">有图文或地图参照的入口</option><option value="based">含推定入口</option><option value="open">未单列门点</option><option value="unk">暂未标名</option><option value="stairs">已核对多层通行</option></select></div><span id="count" class="muted"></span></div>
+<div class="list" id="list"></div><footer class="bfoot muted">编号为本作索引，配图由存档重绘。<br>© OpenStreetMap 贡献者 · ODbL 1.0</footer></aside>
+<section class="pane" id="pane"><div class="rowhead"><div><div class="kicker" id="section"></div><h1 id="name"></h1><div class="minor" id="location"></div></div><div class="actions topact"><a id="map" class="light">看位置</a><a id="walklink" class="light">楼层路线</a><a id="look" class="act">看全景</a></div></div>
+<div class="duo"><figure class="panel snap"><div class="hero"><a id="large" target="_blank"><img id="photo" alt="游戏中楼前视角"></a><label>存档重绘</label><span id="number"></span></div><div id="strip" class="strip"></div><figcaption class="figbody"><div class="picrow"><div><div class="caps"><span id="short"></span><span class="flag" id="nature"></span></div><p id="basis"></p></div><button id="copy" class="act">复制传送命令</button></div></figcaption></figure>
+<section class="panel area"><div id="facts" class="facts"></div><h3>建模依据</h3><p id="note"></p><div id="src" class="src minor"></div><div class="linkrow" id="links"></div></section></div>
+<section id="compares" class="panel details">
+<div class="rowhead"><h3>建筑轮廓与存档投影</h3><div class="actions"><button class="back" id="togglePlan">显示或隐藏地图线</button><button class="back" id="toggleVox">显示或隐藏存档</button></div></div>
+<div class="planCols"><div class="paperPlot"><svg id="drawing" role="img" aria-label="原始建筑轮廓与存档重叠对照"><path id="builtShape" fill="#93c5bb" fill-opacity=".80" fill-rule="evenodd" stroke="#126859" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path id="baseShape" fill="none" fill-rule="evenodd" stroke="#9d2962" stroke-width="2.25" vector-effect="non-scaling-stroke"/></svg><div class="miniKey"><i></i>存档结构　<span></span>地图轮廓</div></div><div>
+<p class="kicker" id="flagline"></p><div class="facts" id="metres"></div><p id="whyline" class="minor"></p><p class="muted" style="margin-top:10px">横向 1 格对应 1 米。底图来自 OpenStreetMap。投影从导出存档的地面以上第 3 格起提取，含屋檐与雨棚。相邻结构按最近轮廓分配，上图也会显示可能的多算或漏算。重合度取交集面积除以并集面积，不能用于推算实地精度。</p></div></div></section>
+<section class="panel details"><div class="rowhead"><h3>外墙与垂直通行</h3><a href="lifts.html" id="liftLink">电梯目录 →</a></div><div class="planCols"><div id="sigplate"><a target="_blank" id="outwall"><img id="facadePic" alt="从存档取景的题字" style="border-radius:7px;width:100%;display:block;aspect-ratio:16/9;object-fit:cover"></a><p class="muted" id="sigtext"></p></div><div id="liftBox"></div></div></section>
+<section class="panel details"><div class="rowhead"><h3 id="doors"></h3><span class="muted">点选任一行切换画面</span></div><div id="table" class="scroll"></div><div class="tipline" id="checks"></div></section>
+<section class="panel details" id="joinBox"><h3>内院与跨楼连接</h3><div class="scroll" id="jtable"></div></section>
+<section class="panel details"><h3>记录范围与下载</h3><div class="data"><a href="audit/轮廓比对.csv" download>轮廓比对 CSV</a><a href="audit/道路比对.csv" download>道路比对 CSV</a><a href="audit/楼层与题字总表.csv" download>楼层与题字 CSV</a><a href="audit/电梯停层.csv" download>电梯 CSV</a><a href="audit/外墙题字.csv" download>墙面字样 CSV</a><a href="audit/逐栋记录.csv" download>逐栋记录 CSV</a><a href="audit/入口清单.csv" download>入口清单 CSV</a><a href="audit/相连通道.csv" download>连接处 CSV</a><a href="audit/步行路线.csv" download>步行路线 CSV</a><a href="audit/水磨房间.csv" download>水磨房间 CSV</a><a href="audit/水磨门口.csv" download>水磨门口 CSV</a><a href="资料来源.txt" target="_blank">资料与说明</a></div>
+<p class="minor docs">796 处轮廓包含相连建筑、楼翼、棚架及部分周边设施。763 处有登记入口，其余 33 处未单列门点。一个宽门组可能有多个点。坐标为游戏方格，Y 为站立高度。中心位置按轮廓计算，门前画面可以点开放大。<br>以楼图和照片为参考的门也有取整和补配。其余主要从道路、步道、开间和用途推定。通行检查只涵盖游戏方块。未能逐栋取得实测尺寸、现状照片和室内图纸。</p></section>
+</section></main><div class="toast" hidden id="toast"></div><script>const DB=__DATABASE__;
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const reduce=s=>(s||'').toLowerCase().replace(/[\s·（）()#，号、]/g,'');
+const tp=([x,y,z,yaw,pitch])=>'/tp @s '+[x+.5,y,z+.5,yaw,pitch].join(' ');
+let timer;
+function tip(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2450)}
+async function clip(s){try{await navigator.clipboard.writeText(s);tip('已复制，回到游戏按 T 粘贴')}catch{let n=document.createElement('textarea');n.value=s;n.style='position:fixed;top:-300px';document.body.append(n);n.select();let done=false;try{done=document.execCommand('copy')}catch{}n.remove();if(done)tip('已复制，回到游戏按 T 粘贴');else prompt('复制这条游戏指令',s)}}
+$('menu').onclick=()=>$('aside').classList.toggle('open');
+$('close').onclick=()=>$('aside').classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('aside').classList.remove('open')});
+function el(tag,txt,css=''){let e=document.createElement(tag);e.className=css;e.textContent=txt;return e}
+
+const ix=n=>String(n).padStart(3,'0'),byId=new Map(DB.map(p=>[p.i,p])),file=v=>'previews/doors/'+v[0]+'.jpg';
+let entry,number,filtered=DB;
+const choose=(n,j)=>{let h='#b'+ix(n)+(typeof j==='number'?'/'+(j+1):'');if(location.hash===h)refresh();else location.hash=h};
+function menu(){
+ const q=reduce($('q').value),zone=$('zone').value,mode=$('order').value;
+ filtered=DB.filter(o=>(!q||reduce([o.t,o.k,o.s,o.zone,o.a,ix(o.i)].join(' ')).includes(q))&&(!zone||o.zone===zone)&&(!mode||(mode==='lift'?o.lifts.length:mode==='caption'?o.sign[0]:mode==='diff'?o.cmp?.flag==='超出需复查':mode==='detail'?o.sta.startsWith('平面'):mode==='album'?o.entries.some(r=>r[7]!=='推定'):mode==='based'?o.entries.some(r=>r[7]==='推定'):mode==='unk'?o.u:mode==='stairs'?o.check:o.entries.length===0)));
+ if(q&&/^\d+$/.test(q))filtered.sort((a,b)=>Number(b.i==q)-Number(a.i==q));
+ $('count').textContent=filtered.length+' 处轮廓　·　'+filtered.reduce((n,v)=>n+v.entries.length,0)+' 个登记入口点';
+ const frag=document.createDocumentFragment();
+ for(let p of filtered){
+  let bt=el('button','',p===entry?'active':'');bt.id='item'+p.i;
+  let im=new Image();im.loading='lazy';im.alt='';im.src=file(p.vs[p.main]);bt.append(im);
+  let span=el('span','');span.append(el('b',p.t+(p.u?' #'+ix(p.i):'')),el('small','#'+ix(p.i)+'　'+(p.s||p.a)+' · '+(p.entries.length?p.entries.length+' 点':'未单列')));bt.append(span);
+  bt.onclick=()=>choose(p.i);frag.append(bt)
+ }
+ if(!filtered.length)frag.append(el('p','没有匹配记录，可换个简称或清除筛选。','empty'));
+ $('list').replaceChildren(frag);
+}
+function makeTable(head,rows){return '<table class="tab"><thead><tr>'+head.split('|').map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr data-n="'+i+'">'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function show(j){
+ number=j;let o=entry,vs=o.vs[j],r=o.entries[j],fly=vs[2]==='俯看';
+ $('photo').src=$('large').href=file(vs);
+ $('number').textContent=(r?'入口点 '+(j+1)+' / '+o.entries.length:'结构俯瞰');
+ $('short').textContent=r?r[3]+'向 · '+r[4]+'　'+r.slice(0,3).join('  '):o.a;
+ $('basis').textContent=r?r[6]:'此轮廓未单列独立门点。传送前先双击空格开启飞行。';
+ $('nature').textContent=r?r[7]:'开敞或叠合';
+ $('nature').className='flag'+(r&&r[7]==='推定'?' guess':'');
+ $('copy').textContent=fly?'复制空中坐标':'复制门前传送';
+ $('copy').onclick=()=>clip(tp(vs[1]));
+ $('strip').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('selected',i===j));
+ $('table').querySelectorAll('tbody tr').forEach((b,i)=>b.classList.toggle('seen',i===j))
+}
+function refresh(){
+ let [code,tag]=location.hash.slice(1).split('/'),p=byId.get(Number(code.replace(/^b/i,'')))||byId.get(230);
+ let same=entry===p;entry=p;$('aside').classList.remove('open');
+ number=(+tag>=1&&+tag<=p.vs.length)?+tag-1:p.main;
+ if(!same){
+  const cmp=p.cmp;
+  $('compares').hidden=!cmp;
+  if(cmp){
+   $('drawing').setAttribute('viewBox','0 0 '+cmp.view.join(' '));
+   for(let [dom,content] of [['builtShape',cmp.structure],['baseShape',cmp.refpath]]){$(dom).style.display='';$(dom).setAttribute('d',content);}
+   $('flagline').textContent=cmp.flag+'　/　模型对底图';
+   $('metres').innerHTML=[['投影重合度',cmp.iou+'%'],['对照中心间距',cmp.gap==null?'—':cmp.gap+' 米'],['底图内覆盖',cmp.cover+'%'],['超出 1.5 米的部分',cmp.over+'%']].map(([a,b])=>'<div><small>'+safe(a)+'</small><b>'+safe(b)+'</b></div>').join('');
+   $('whyline').textContent=cmp.comment||(cmp.flag==='施工区'?'施工区根据公开标注示意，现状待核。':'地图顶部接近北方，建筑名称以原始资料和校方标注为参考。');
+  }
+  $('facadePic').hidden=!p.sign[0];$('outwall').hidden=!p.sign[0];
+  if(p.sign[0])$('outwall').href=$('facadePic').src='previews/lettering/f'+ix(p.i)+'.jpg';
+  $('sigtext').textContent=p.sign.slice(1).join('　·　');
+  $('liftLink').href=p.lifts.length?'lifts.html#'+p.lifts[0][1]:'lifts.html';$('liftBox').replaceChildren();
+  if(!p.lifts.length)$('liftBox').append(el('p',p.es,'minor'));
+  for(let [name,key,stops,evidence,note,x,z] of p.lifts){
+    const sec=el('div','','shaft');sec.append(el('b',name),el('p',stops.join(' · '),'mono'),el('p',evidence,'minor'),el('p',note,'muted'));
+    const cmd='/function qinghua:lift/'+key,button=el('button','复制电梯传送','light');button.onclick=()=>clip(cmd);
+    sec.append(button);$('liftBox').append(sec)
+  }
+  $('name').textContent=p.t;document.title=p.t+' · 逐栋核对';
+  $('section').textContent='编号 '+ix(p.i)+'    /    '+(p.s||p.zone);
+  $('location').textContent=p.a+'　·　中心 X '+p.x+'   Z '+p.z;
+  $('map').href='campus.html#map/b'+ix(p.i);
+  $('look').hidden=!p.v;$('look').href='campus.html#'+p.v;
+  let area=[230,231,233].includes(p.i)?'lib':p.i===542?'lan':p.i===194?'gym':p.zone==='水磨园区'?'qz':'';
+  $('walklink').hidden=!area;$('walklink').href='routes.html#'+area;
+  $('strip').hidden=p.vs.length<2;$('strip').replaceChildren();
+  if(p.vs.length>1)p.vs.forEach((v,j)=>{let b=el('button',''),im=new Image();im.alt='';im.src=file(v);b.append(im,el('small',(j+1)+' · '+p.entries[j][3]+'侧'));b.onclick=()=>choose(p.i,j);$('strip').append(b)});
+  $('facts').innerHTML=[['地上模型层数',p.lv||'—'],['建模高度',p.h+' 米'],['平面面积约',Number(p.area).toLocaleString()+' ㎡'],['登记入口',p.entries.length+' 点']].map(([a,b])=>'<div><small>'+safe(a)+'</small><b>'+safe(b)+'</b></div>').join('');
+  $('note').textContent=p.note;
+  $('src').textContent=p.src+'。'+p.by+(p.gba?'，遥感估高约 '+p.gba+' 米':'')+'。';
+  $('links').replaceChildren();
+  for(const [text,url] of [...p.links,['地图轮廓',p.osm],['卫星位置','https://www.arcgis.com/home/webmap/viewer.html?basemap=satellite&center='+p.geo.join(',')+'&level=19'],['校方地图','https://www.tsinghua.edu.cn/zjqh/xyfg/xydt.htm']]){
+    let a=el('a',text+' ↗');a.href=url;a.target='_blank';a.rel='noreferrer';$('links').append(a)
+  }
+  $('doors').textContent=p.entries.length?'逐点记录 · '+p.entries.length:'此处没有独立门点记录';
+  $('table').innerHTML=p.entries.length?makeTable('序号|朝向|门口 X　Y　Z|形式|依据|内外净空|画面',p.entries.map((r,j)=>[j+1,r[3],'<span class="mono">'+r.slice(0,3).join('　')+'</span>',r[4],safe(r[6]),r[8]?'通过':'待查','<button>查看</button>'])):'';
+  $('table').querySelectorAll('tbody tr').forEach((tr,i)=>tr.onclick=()=>{choose(p.i,i);$('pane').scrollTop=0});
+  $('checks').textContent=(p.entries.length?'检查了门口与内外各一格的落脚面、两格净高。':'')+(p.check?'按已导出的方块计算，普通楼梯或电梯能连到所列各层。':'')+(p.fl.length?' 各层站立 Y 为 '+p.fl.join('、')+'。':'');
+  $('joinBox').hidden=!p.join.length;
+  $('jtable').innerHTML=makeTable('连接处 X　Y　Z|方向|说明',p.join.map(r=>[r.slice(0,3).join('　'),r[3],safe(r[4])]));
+  $('pane').scrollTop=0;
+  for(let b of $('list').querySelectorAll('button.active'))b.classList.remove('active');
+  let selected=$('item'+p.i);if(selected){selected.classList.add('active');selected.scrollIntoView({block:'nearest'})}
+ }
+ show(number)
+}
+for(let [text,k] of [['西馆',230],['北馆',231],['澜园',542],['水磨',213],['北体',194]]){
+ const b=el('button',text);b.onclick=()=>{reset();if(k===213){$('zone').value='水磨园区';menu()}choose(k)};$('fast').append(b)
+}
+for(let [b,layer] of [['togglePlan','baseShape'],['toggleVox','builtShape']])$(b).onclick=()=>{$(layer).style.display=$(layer).style.display?'':'none'};
+function reset(){$('q').value=$('zone').value=$('order').value='';menu()}
+$('reset').onclick=reset;$('q').oninput=menu;$('q').onkeydown=e=>{if(e.key==='Enter'&&filtered.length)choose(filtered[0].i)};$('zone').onchange=$('order').onchange=menu;
+window.addEventListener('hashchange',refresh);menu();refresh()
+</script></body></html>

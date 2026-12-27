@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "tsinghua_lifts",
+  "version": "1.0.0",
+  "name": "清华园电梯 / Tsinghua Campus Lifts",
+  "description": "Rideable lifts for the Tsinghua University campus world. Includes a floor panel, moving cars and arrival chimes.",
+  "license": "MIT",
+  "environment": "*",
+  "contact": {
+    "sources": "https://github.com/LoveCZYu/Minecraft_Tsinghua_University"
+  },
+  "entrypoints": {
+    "main": [
+      "org.tsinghuamap.lift.CampusLifts"
+    ],
+    "client": [
+      "org.tsinghuamap.lift.LiftPanel"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-lifecycle-events-v1": "*"
+  }
+}
