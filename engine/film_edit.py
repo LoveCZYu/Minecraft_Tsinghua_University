@@ -47,7 +47,6 @@ def closing():
  lettering(d,(W/2,398),'自强不息   厚德载物','brush',109,4,'#fff6e5',align='center')
  d.rectangle([919,506,1001,509],'#f5c579')
  lettering(d,(W/2,582),'Tsinghua University in Minecraft','latin',48,1.2,'#fffdf4',align='center')
- lettering(d,(W/2,664),'github.com/LoveCZYu/Minecraft_Tsinghua_University','sans',31,.8,'#f9f6f1',align='center')
  lettering(d,(W/2,925),'独立校园复原作品   /   Unofficial campus recreation','book',25,.4,'#ece7df',align='center')
  lettering(d,(W/2,975),'© OpenStreetMap contributors   ·   openstreetmap.org/copyright   ·   GlobalBuildingAtlas   ·   Meta / WRI','sans',23,.2,'#f0e9ed',align='center')
  return np.array(im)
@@ -122,7 +121,7 @@ def edit(native,source,song):
  cmd=['ffmpeg','-v','error','-nostdin','-y','-i',str(temp)]
  if song:
     cmd+=['-i',str(song),'-map','0:v','-map','1:a','-c:a','aac','-ar','48000','-b:a','224k','-af','volume=1.6dB,afade=t=in:st=0:d=0.08,afade=t=out:st=78.3:d=1.65,alimiter=limit=0.94:level=0:latency=1']
- cmd+=['-c:v','copy','-metadata','title=清华园 · Tsinghua University in Minecraft','-metadata','artist=LoveCZYu','-metadata','comment=Unofficial campus tour. Map data © OpenStreetMap contributors, GlobalBuildingAtlas, Meta / WRI.','-t',str(count/fps),'-movflags','+faststart',str(final)]
+ cmd+=['-c:v','copy','-metadata','title=清华园 · Tsinghua University in Minecraft','-metadata','comment=Unofficial campus tour. Map data © OpenStreetMap contributors, GlobalBuildingAtlas, Meta / WRI.','-t',str(count/fps),'-movflags','+faststart',str(final)]
  subprocess.run(cmd,check=True)
  print('Finished',count,'frames',final.stat().st_size,'bytes',flush=True)
 if __name__=='__main__':
