@@ -1,10 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
-const here='https://github.com/LoveCZYu/Minecraft_Tsinghua_University/releases/latest/download/';
+const here='https://github.com/Astra-Minecraft/astra-minecraft.github.io/releases/latest/download/';
 for(const e of all('[data-file]')){
  const n=e.dataset.file,local=n.endsWith('.jar')||n.startsWith('Tsinghua-University-Java-')||n.startsWith('Tsinghua-University-Furniture-');
- e.href=local?(location.protocol==='file:'?'https://loveczyu.github.io/Minecraft_Tsinghua_University/download/':'download/')+n:here+n;
+ e.href=local?(location.protocol==='file:'?'https://astra-minecraft.github.io/download/':'download/')+n:here+n;
  if(local)e.download=n;
 }
 const translations=all('[data-en]').map(n=>[n,n.textContent,n.dataset.en]);
